@@ -98,6 +98,7 @@
   }
 }
 @media (max-width: 1023px) {
+  .teamfolio-nav-scrim { position: fixed; inset: 0; z-index: 35; border: 0; background: rgb(15 23 42 / 35%); }
   .teamfolio-shell > aside { display: none; }
   .teamfolio-shell > aside[data-open] {
     display: flex; position: fixed; z-index: 40; top: 64px; left: 0; bottom: 0;
@@ -112,6 +113,9 @@
   .teamfolio-shell > div > header .teamfolio-quick-controls { gap: 2px; }
   .teamfolio-shell main { overflow-wrap: anywhere; }
   .teamfolio-data-table { min-width: 40rem; overflow-wrap: normal; }
+}
+@media (min-width: 1024px) {
+  .teamfolio-nav-scrim { display: none; }
 }
 @media (max-width: 540px) {
   .teamfolio-project-form article { padding: var(--spacing-tf-md); }

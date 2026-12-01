@@ -87,6 +87,11 @@ function initializeShell(slug) {
   sidebar.id ||= 'workspace-navigation';
   const tools = element('div', '', 'teamfolio-quick-controls');
   const menu = button('Workspace navigation', 'menu', 'teamfolio-mobile-menu');
+  const scrim = element('button', '', 'teamfolio-nav-scrim');
+  scrim.type = 'button';
+  scrim.setAttribute('aria-label', 'Close workspace navigation');
+  scrim.hidden = true;
+  sidebar.parentElement.append(scrim);
   menu.setAttribute('aria-controls', sidebar.id);
   menu.setAttribute('aria-expanded', 'false');
   const closeMenu = () => {
@@ -95,19 +100,28 @@ function initializeShell(slug) {
     const finish = () => {
       delete sidebar.dataset.open;
       menu.setAttribute('aria-expanded', 'false');
+      scrim.hidden = true;
       sidebar.style.removeProperty('transform');
       sidebar.style.removeProperty('opacity');
+      scrim.style.removeProperty('opacity');
     };
     if (reduceMotion) finish();
-    else animate(sidebar, { opacity: [1, 0], x: ['0%', '-100%'] }, { duration: 0.2, ease: 'ease-out' }).finished.then(finish);
+    else {
+      const sidebarExit = animate(sidebar, { opacity: [1, 0], x: ['0%', '-100%'] }, { duration: 0.2, ease: 'ease-out' });
+      animate(scrim, { opacity: [1, 0] }, { duration: 0.16, ease: 'ease-out' });
+      sidebarExit.finished.then(finish);
+    }
   };
+  bind(scrim, closeMenu);
   bind(menu, () => {
     if ('open' in sidebar.dataset) closeMenu();
     else {
       sidebar.dataset.open = '';
       menu.setAttribute('aria-expanded', 'true');
+      scrim.hidden = false;
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         animate(sidebar, { opacity: [0, 1], x: ['-100%', '0%'] }, { duration: 0.22, ease: 'ease-out' });
+        animate(scrim, { opacity: [0, 1] }, { duration: 0.18, ease: 'ease-out' });
       }
       $('nav a', sidebar)?.focus();
     }
@@ -118,6 +132,7 @@ function initializeShell(slug) {
       menu.focus();
     }
   });
+  for (const link of $$('nav a', sidebar)) link.addEventListener('click', closeMenu);
   const profile = button('Account and project menu', 'user-round');
   bind(profile, () => {
     const role = readState().role;
