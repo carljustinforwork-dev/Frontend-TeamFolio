@@ -5,7 +5,8 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
-    "lucide": "^1.84.0"
+    "lucide": "^1.84.0",
+    "motion": "^14.14.0"
   },
   "name": "teamfolio",
   "private": true,
