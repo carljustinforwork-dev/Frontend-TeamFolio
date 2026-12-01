@@ -1,5 +1,5 @@
 import { createIcons, Menu, UserRound, Bell } from 'lucide';
-import { animate } from 'motion';
+import { animate, stagger } from 'motion';
 import screens from '../../screens.json';
 import { $, $$, bind, dialog, element, primaryClass } from './components/ui.js';
 import { readState } from './services/demo-store.js';
@@ -86,14 +86,19 @@ function initializeShell(slug) {
   sidebar.parentElement.classList.add('teamfolio-shell');
   sidebar.id ||= 'workspace-navigation';
   const tools = element('div', '', 'teamfolio-quick-controls');
-  const menu = button('Workspace navigation', 'menu', 'teamfolio-mobile-menu');
+  const menu = button('Workspace navigation', 'menu', 'teamfolio-mobile-menu teamfolio-nav-toggle');
   const scrim = element('button', '', 'teamfolio-nav-scrim');
   scrim.type = 'button';
   scrim.setAttribute('aria-label', 'Close workspace navigation');
   scrim.hidden = true;
-  sidebar.parentElement.append(scrim);
+  sidebar.parentElement.append(menu, scrim);
   let desktopSidebarVisible = true;
   let sidebarAnimation;
+  const navLinks = $$('nav a', sidebar);
+  const animateNavigationItems = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    animate(navLinks, { opacity: [0, 1], y: [8, 0] }, { duration: 0.18, delay: stagger(0.035), ease: 'ease-out' });
+  };
   menu.setAttribute('aria-controls', sidebar.id);
   menu.setAttribute('aria-expanded', 'false');
   const closeMenu = () => {
@@ -110,7 +115,7 @@ function initializeShell(slug) {
     };
     if (reduceMotion) finish();
     else {
-      const sidebarExit = animate(sidebar, { opacity: [1, 0], x: ['0%', '-100%'] }, { duration: 0.2, ease: 'ease-out' });
+      const sidebarExit = animate(sidebar, { opacity: [1, 0], clipPath: ['circle(150% at 0 0)', 'circle(0% at 0 0)'] }, { duration: 0.2, ease: 'ease-out' });
       sidebarAnimation = sidebarExit;
       animate(scrim, { opacity: [1, 0] }, { duration: 0.16, ease: 'ease-out' });
       sidebarExit.finished.then(finish);
@@ -128,13 +133,16 @@ function initializeShell(slug) {
         menu.setAttribute('aria-expanded', 'true');
         sidebar.style.removeProperty('opacity');
         sidebar.style.removeProperty('transform');
-        if (!reduceMotion) sidebarAnimation = animate(sidebar, { opacity: [0, 1], x: ['-100%', '0%'] }, { duration: 0.22, ease: 'ease-out' });
+        if (!reduceMotion) {
+          sidebarAnimation = animate(sidebar, { opacity: [0, 1], clipPath: ['circle(0% at 0 0)', 'circle(150% at 0 0)'] }, { duration: 0.22, ease: 'ease-out' });
+          animateNavigationItems();
+        }
       } else {
         desktopSidebarVisible = false;
         menu.setAttribute('aria-label', 'Show workspace navigation');
         menu.setAttribute('aria-expanded', 'false');
         sidebar.parentElement.dataset.navCollapsed = '';
-        if (!reduceMotion) sidebarAnimation = animate(sidebar, { opacity: [1, 0], x: ['0%', '-100%'] }, { duration: 0.2, ease: 'ease-out' });
+        if (!reduceMotion) sidebarAnimation = animate(sidebar, { opacity: [1, 0], clipPath: ['circle(150% at 0 0)', 'circle(0% at 0 0)'] }, { duration: 0.2, ease: 'ease-out' });
       }
       return;
     }
@@ -144,10 +152,11 @@ function initializeShell(slug) {
       menu.setAttribute('aria-expanded', 'true');
       scrim.hidden = false;
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        sidebarAnimation = animate(sidebar, { opacity: [0, 1], x: ['-100%', '0%'] }, { duration: 0.22, ease: 'ease-out' });
+        sidebarAnimation = animate(sidebar, { opacity: [0, 1], clipPath: ['circle(0% at 0 0)', 'circle(150% at 0 0)'] }, { duration: 0.22, ease: 'ease-out' });
         animate(scrim, { opacity: [0, 1] }, { duration: 0.18, ease: 'ease-out' });
+        animateNavigationItems();
       }
-      $('nav a', sidebar)?.focus();
+      navLinks[0]?.focus();
     }
   });
   menu.setAttribute('aria-label', 'Hide workspace navigation');
@@ -157,7 +166,7 @@ function initializeShell(slug) {
       menu.focus();
     }
   });
-  for (const link of $$('nav a', sidebar)) link.addEventListener('click', closeMenu);
+  for (const link of navLinks) link.addEventListener('click', closeMenu);
   const profile = button('Account and project menu', 'user-round');
   bind(profile, () => {
     const role = readState().role;
@@ -175,7 +184,7 @@ function initializeShell(slug) {
     bind(bell, () => go('notifications'));
     tools.append(bell);
   }
-  tools.append(menu, profile);
+  tools.append(profile);
   header.append(tools);
   const search = $('input[type=search]', header);
   if (search) wireSearch(search);
