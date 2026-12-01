@@ -2,7 +2,7 @@ import { createIcons, Menu, UserRound, Bell } from 'lucide';
 import { animate, stagger } from 'motion';
 import screens from '../../screens.json';
 import { $, $$, bind, dialog, element, primaryClass } from './components/ui.js';
-import { readState } from './services/demo-store.js';
+import { readState, updateState } from './services/demo-store.js';
 
 export function route(slug, query = {}) {
   const screen = screens.find(item => item.slug === slug);
@@ -30,6 +30,31 @@ function button(label, icon, className = '') {
   glyph.dataset.lucide = icon;
   control.append(glyph);
   return control;
+}
+
+function themeToggle() {
+  const control = element('button', '', 'teamfolio-theme-toggle');
+  const handle = element('span', '', 'teamfolio-theme-handle');
+  const icon = element('span', 'light_mode', 'material-symbols-outlined teamfolio-theme-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  handle.append(icon);
+  control.type = 'button';
+  control.dataset.themeToggle = '';
+  control.setAttribute('aria-pressed', 'false');
+  control.append(handle);
+  return control;
+}
+
+function updateThemeToggle(control, theme, shouldAnimate = true) {
+  const dark = theme === 'dark';
+  const handle = $('.teamfolio-theme-handle', control);
+  control.dataset.theme = theme;
+  control.setAttribute('aria-pressed', String(dark));
+  control.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  $('.teamfolio-theme-icon', control).textContent = dark ? 'dark_mode' : 'light_mode';
+  if (shouldAnimate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    animate(handle, { x: dark ? 28 : 0 }, { type: 'spring', visualDuration: 0.2, bounce: 0.2 });
+  } else handle.style.transform = `translateX(${dark ? 28 : 0}px)`;
 }
 
 function links(options) {
@@ -175,6 +200,14 @@ function initializeShell(slug) {
   });
   for (const link of navLinks) link.addEventListener('click', closeMenu);
   const profile = button('Account and project menu', 'user-round');
+  const theme = themeToggle();
+  updateThemeToggle(theme, readState().theme ?? 'light', false);
+  bind(theme, () => {
+    const nextTheme = readState().theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+    updateState({ theme: nextTheme });
+    updateThemeToggle(theme, nextTheme);
+  });
   bind(profile, () => {
     const role = readState().role;
     const options = [['Workspace', dashboard(role)], ['Notifications', 'notifications'], ['Settings', 'settings']];
@@ -191,7 +224,7 @@ function initializeShell(slug) {
     bind(bell, () => go('notifications'));
     tools.append(bell);
   }
-  tools.append(profile);
+  tools.append(theme, profile);
   header.append(tools);
   const search = $('input[type=search]', header);
   if (search) wireSearch(search);
