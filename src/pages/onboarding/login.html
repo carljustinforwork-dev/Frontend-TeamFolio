@@ -1,0 +1,111 @@
+<!DOCTYPE html><html data-screen="login" lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In — Teamfolio</title>
+  
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="./login.css">
+  <script type="module" src="./login.js"></script>
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between px-tf-lg py-tf-xl">
+    <!-- Minimal Auth Header -->
+    <header class="max-w-md w-full mx-auto flex items-center justify-between">
+      <a href="landing-page.html" class="flex items-center gap-tf-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center">
+          <svg class="w-5 h-5 text-light-on-primary" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="8" width="20" height="24" rx="4" fill="currentColor" fill-opacity="0.28" />
+            <rect x="12" y="6" width="22" height="26" rx="4" fill="currentColor" />
+            <path d="M18 14H28M18 19H28M18 24H24" stroke="#315DEB" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Teamfolio</span>
+      </a>
+      <a href="landing-page.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted hover:text-light-primary">
+        Back to Home
+      </a>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="max-w-md w-full mx-auto my-tf-xl teamfolio-auth">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-md p-tf-xl flex flex-col gap-tf-lg">
+        <header class="flex flex-col gap-tf-xs text-center">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Welcome back</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">
+            Log in to check your milestones, submissions, and team updates.
+          </p>
+        </header>
+
+        <!-- Google Sign-In -->
+        <button type="button" class="w-full inline-flex items-center justify-center gap-tf-sm px-tf-md py-tf-sm min-h-10 rounded bg-light-surface text-light-on-surface border border-light-outline font-label text-label-lg hover:bg-light-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition duration-state-change ease-state-change">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+          </svg>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+
+        <div class="flex items-center gap-tf-md">
+          <div class="h-px flex-1 bg-light-outline-variant"></div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">or log in with email</span>
+          <div class="h-px flex-1 bg-light-outline-variant"></div>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-tf-md" novalidate>
+          <!-- Email -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-tf-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Email address</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted absolute left-tf-md pointer-events-none" aria-hidden="true">mail</span>
+              <input id="login-email" type="email" value="alex.morgan@university.edu" placeholder="you@university.edu" inputmode="email" required class="w-full rounded border border-light-outline bg-light-surface pl-tf-2xl pr-tf-md py-tf-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none transition duration-state-change ease-state-change">
+            </div>
+          </label>
+
+          <!-- Password -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-tf-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Password</span>
+              <button type="button" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Forgot password?</button>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted absolute left-tf-md pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-password" type="password" value="••••••••••••" placeholder="Enter your password" autocomplete="current-password" required class="w-full rounded border border-light-outline bg-light-surface pl-tf-2xl pr-tf-2xl py-tf-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none transition duration-state-change ease-state-change">
+              <button type="button" id="toggle-login-pw" aria-label="Show password" class="absolute right-tf-sm p-tf-xs rounded text-light-on-surface-muted hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[18px]" id="toggle-login-icon">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-tf-sm cursor-pointer">
+            <input type="checkbox" checked class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Keep me signed in on this device</span>
+          </label>
+
+          <a href="role-selection.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="teamfolio-action w-full inline-flex items-center justify-center gap-tf-sm px-tf-lg py-tf-sm min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Log In</span>
+          </a>
+        </form>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-center">
+          New to Teamfolio?
+          <a href="signup.html" class="font-label text-light-primary hover:underline">Create an account</a>
+        </p>
+      </article>
+    </main>
+
+    <footer class="max-w-md w-full mx-auto text-center">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-balance">
+        Protected by academic-grade privacy.
+      </p>
+    </footer>
+  </div>
+
+  
+
+
+</body></html>
+

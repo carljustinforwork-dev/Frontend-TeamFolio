@@ -1,0 +1,195 @@
+<!DOCTYPE html><html data-screen="join-project" lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join a Project — Teamfolio</title>
+  
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="./join-project.css">
+  <script type="module" src="./join-project.js"></script>
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between px-tf-lg py-tf-xl">
+    <!-- Onboarding Header -->
+    <header class="max-w-5xl w-full mx-auto flex items-center justify-between gap-tf-md">
+      <a href="../onboarding/landing-page.html" class="flex items-center gap-tf-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center">
+          <svg class="w-5 h-5 text-light-on-primary" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="8" width="20" height="24" rx="4" fill="currentColor" fill-opacity="0.28" />
+            <rect x="12" y="6" width="22" height="26" rx="4" fill="currentColor" />
+            <path d="M18 14H28M18 19H28M18 24H24" stroke="#315DEB" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Teamfolio</span>
+      </a>
+
+      <div class="flex items-center gap-tf-sm">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted tabular-nums">Step 3 of 3</span>
+        <div class="flex items-center gap-tf-xs" aria-hidden="true">
+          <span class="w-6 h-1.5 rounded-full bg-light-primary"></span>
+          <span class="w-6 h-1.5 rounded-full bg-light-primary"></span>
+          <span class="w-6 h-1.5 rounded-full bg-light-primary"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl w-full mx-auto my-tf-xl flex flex-col gap-tf-xl">
+      <div class="flex flex-wrap items-end justify-between gap-tf-md">
+        <div class="flex flex-col gap-tf-xs max-w-xl">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Let's get you into your team.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+            Enter an invitation code from your team leader, or accept a pending project invitation below.
+          </p>
+        </div>
+        <a href="create-project.html" class="inline-flex items-center gap-tf-xs font-label text-label-lg text-light-primary hover:underline">
+          <span>Leading a new team? Create a project</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-tf-lg items-stretch">
+        <!-- Left: Join by Code or Link -->
+        <article data-component-id="card-join-code" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 h-full bg-light-surface border border-light-outline-variant rounded-md p-tf-xl flex flex-col justify-between gap-tf-lg">
+          <div class="flex flex-col gap-tf-lg">
+            <header class="flex items-center gap-tf-md">
+              <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">vpn_key</span>
+              </div>
+              <div class="flex flex-col gap-tf-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Join an existing project</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Use a code or invite link</p>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-tf-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-tf-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Invitation code</span>
+                <input type="text" value="SCMS-2026-IT" placeholder="e.g. SCMS-2026-IT" class="w-full rounded border border-light-outline bg-light-surface px-tf-md py-tf-sm font-mono text-mono-md text-light-on-surface uppercase focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+              </label>
+
+              <div class="flex items-center gap-tf-md">
+                <div class="h-px flex-1 bg-light-outline-variant"></div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">or</span>
+                <div class="h-px flex-1 bg-light-outline-variant"></div>
+              </div>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-tf-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Project join link</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted absolute left-tf-md pointer-events-none" aria-hidden="true">link</span>
+                  <input type="url" placeholder="https://teamfolio.edu/join/..." class="w-full rounded border border-light-outline bg-light-surface pl-tf-2xl pr-tf-md py-tf-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" id="join-code-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="teamfolio-action w-full inline-flex items-center justify-center gap-tf-sm px-tf-lg py-tf-sm min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Join Project</span>
+          </button>
+        </article>
+
+        <!-- Right: Pending Invitations -->
+        <article data-component-id="card-pending-invites" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 h-full bg-light-surface border border-light-outline-variant rounded-md p-tf-xl flex flex-col gap-tf-lg">
+          <header class="flex items-center justify-between gap-tf-md">
+            <div class="flex items-center gap-tf-md">
+              <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mark_email_unread</span>
+              </div>
+              <div class="flex flex-col gap-tf-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Pending invitations</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Projects waiting for your response</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-tf-sm rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">
+              2
+            </span>
+          </header>
+
+          <div class="flex flex-col gap-tf-md">
+            <!-- Invitation 1 -->
+            <div class="invite-row rounded-md border border-light-outline-variant bg-light-surface-low p-tf-lg flex flex-col gap-tf-md">
+              <div class="flex items-center justify-between gap-tf-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Smart Campus Management System</h3>
+                <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-md shrink-0">
+                  <span data-design-text-token="label-md">Capstone</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-tf-md">
+                <div class="flex flex-col gap-tf-xs">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">
+                    BS Information Technology • Leader: <span class="font-label text-light-on-surface">Alex Morgan</span>
+                  </p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">
+                    4 members • Due Dec 14, 2026
+                  </p>
+                </div>
+                <div class="flex items-center gap-tf-sm shrink-0">
+                  <button type="button" class="decline-btn inline-flex items-center justify-center px-tf-md py-tf-sm min-h-10 rounded bg-light-surface text-light-on-surface-variant border border-light-outline font-label text-label-md hover:bg-light-surface-secondary">
+                    Decline
+                  </button>
+                  <button type="button" class="teamfolio-action accept-btn inline-flex items-center justify-center gap-tf-xs px-tf-md py-tf-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:opacity-95">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                    <span>Accept</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Invitation 2 -->
+            <div class="invite-row rounded-md border border-light-outline-variant bg-light-surface-low p-tf-lg flex flex-col gap-tf-md">
+              <div class="flex items-center justify-between gap-tf-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Campus Energy Audit Research</h3>
+                <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-neutral-container text-on-neutral-container font-label text-label-md shrink-0">
+                  <span data-design-text-token="label-md">Research</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-tf-md">
+                <div class="flex flex-col gap-tf-xs">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">
+                    Environmental Engineering • Leader: <span class="font-label text-light-on-surface">Priya Nair</span>
+                  </p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">
+                    3 members • Due Dec 20, 2026
+                  </p>
+                </div>
+                <div class="flex items-center gap-tf-sm shrink-0">
+                  <button type="button" class="decline-btn inline-flex items-center justify-center px-tf-md py-tf-sm min-h-10 rounded bg-light-surface text-light-on-surface-variant border border-light-outline font-label text-label-md hover:bg-light-surface-secondary">
+                    Decline
+                  </button>
+                  <button type="button" class="teamfolio-action accept-btn inline-flex items-center justify-center gap-tf-xs px-tf-md py-tf-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:opacity-95">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                    <span>Accept</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="join-toast" class="hidden rounded bg-approved-container text-on-approved-container px-tf-md py-tf-sm flex items-center gap-tf-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span id="join-toast-text" data-design-text-token="label-md" class="font-label text-label-md">Joined project! Your student dashboard is ready.</span>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="max-w-5xl w-full mx-auto flex items-center justify-between">
+      <a href="complete-profile.html" class="inline-flex items-center gap-tf-xs font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+        <span>Back to Profile</span>
+      </a>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">
+        Teamfolio — Every contribution tells a story.
+      </p>
+    </footer>
+  </div>
+
+  
+
+
+</body></html>
+

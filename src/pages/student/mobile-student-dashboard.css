@@ -1,0 +1,12 @@
+.mobile-student-dashboard-style-1 { width: 68%; }
+
+@media (max-width: 540px) {
+  body > div > header { gap: 8px; padding-inline: 12px; }
+  main { overflow-wrap: anywhere; }
+  main div:has(> span.shrink-0) { flex-wrap: wrap; }
+}
+@media (max-width: 540px) {
+  body > div { width: 100%; min-width: 0; }
+  body > div > header { min-width: 0; height: auto; min-height: 56px; flex-wrap: wrap; }
+  body > div > header > div:first-child { min-width: 0; }
+}

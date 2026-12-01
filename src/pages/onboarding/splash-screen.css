@@ -1,0 +1,11 @@
+@keyframes teamfolio-progress {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+.splash-bar {
+  animation: teamfolio-progress 1.8s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-bar { animation: none; transform: translateX(0); }
+}

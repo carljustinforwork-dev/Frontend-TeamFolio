@@ -1,0 +1,6 @@
+/* This screen uses shared styling and Tailwind utilities. */
+@media (max-width: 540px) {
+  main article { min-width: 0; padding: 16px; }
+  main article .justify-between { flex-wrap: wrap; }
+  main input { min-width: 0; }
+}

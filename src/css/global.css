@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import './variables.css';
+@import './typography.css';
+@import "./stitch-shared.css";
+@import "./components.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--color-light-primary); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  button:not(:disabled) { cursor: pointer; }
+  :is(input, textarea, select) { min-inline-size: 0; }
+}
+
+.dark {
+  color-scheme: dark;
+  --color-light-primary: var(--color-dark-primary);
+  --color-light-on-primary: var(--color-dark-on-primary);
+  --color-light-primary-container: var(--color-dark-primary-container);
+  --color-light-on-primary-container: var(--color-dark-on-primary-container);
+  --color-light-background: var(--color-dark-background);
+  --color-light-on-background: var(--color-dark-on-background);
+  --color-light-surface: var(--color-dark-surface);
+  --color-light-surface-low: var(--color-dark-surface-low);
+  --color-light-surface-secondary: var(--color-dark-surface-secondary);
+  --color-light-surface-high: var(--color-dark-surface-high);
+  --color-light-on-surface: var(--color-dark-on-surface);
+  --color-light-on-surface-variant: var(--color-dark-on-surface-variant);
+  --color-light-on-surface-muted: var(--color-dark-on-surface-muted);
+  --color-light-outline: var(--color-dark-outline);
+  --color-light-outline-variant: var(--color-dark-outline-variant);
+  --color-light-error: var(--color-dark-error);
+  --color-light-error-container: var(--color-dark-error-container);
+  --color-light-on-error-container: var(--color-dark-on-error-container);
+}
+@media print {
+  aside, nav, button, .teamfolio-quick-controls { display: none !important; }
+  main { max-width: none !important; }
+}

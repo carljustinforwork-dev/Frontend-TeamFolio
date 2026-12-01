@@ -1,0 +1,11 @@
+/* This screen uses shared styling and Tailwind utilities. */
+@media (max-width: 540px) {
+  main article, [role="dialog"] { min-width: 0; padding: 16px; }
+  main .justify-between { flex-wrap: wrap; }
+  main textarea { min-width: 0; }
+}
+@media (max-width: 540px) {
+  main article > .justify-between > .flex { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; }
+  main article > .justify-between > .flex > .flex-col { min-width: 0; max-width: 100%; }
+  body > div > header { flex-wrap: wrap; }
+}
