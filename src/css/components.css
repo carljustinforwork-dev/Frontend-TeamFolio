@@ -104,6 +104,7 @@
     width: min(90vw, 17rem); min-height: 0; overflow-y: auto; box-shadow: 0 8px 30px #0f172a33;
   }
   .teamfolio-mobile-menu { display: inline-grid; }
+  .teamfolio-shell > aside[data-open] { transform: translateX(0); }
   .teamfolio-shell > div { min-width: 0; }
   .teamfolio-shell > div > header, .teamfolio-shell main { padding-inline: 16px; }
   .teamfolio-shell > div > header [type=search] { max-width: min(30vw, 12rem); }

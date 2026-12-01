@@ -1,4 +1,5 @@
 import { createIcons, Menu, UserRound, Bell } from 'lucide';
+import { animate } from 'motion';
 import screens from '../../screens.json';
 import { $, $$, bind, dialog, element, primaryClass } from './components/ui.js';
 import { readState } from './services/demo-store.js';
@@ -89,14 +90,25 @@ function initializeShell(slug) {
   menu.setAttribute('aria-controls', sidebar.id);
   menu.setAttribute('aria-expanded', 'false');
   const closeMenu = () => {
-    delete sidebar.dataset.open;
-    menu.setAttribute('aria-expanded', 'false');
+    if (!('open' in sidebar.dataset)) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finish = () => {
+      delete sidebar.dataset.open;
+      menu.setAttribute('aria-expanded', 'false');
+      sidebar.style.removeProperty('transform');
+      sidebar.style.removeProperty('opacity');
+    };
+    if (reduceMotion) finish();
+    else animate(sidebar, { opacity: [1, 0], x: ['0%', '-100%'] }, { duration: 0.2, ease: 'ease-out' }).finished.then(finish);
   };
   bind(menu, () => {
     if ('open' in sidebar.dataset) closeMenu();
     else {
       sidebar.dataset.open = '';
       menu.setAttribute('aria-expanded', 'true');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        animate(sidebar, { opacity: [0, 1], x: ['-100%', '0%'] }, { duration: 0.22, ease: 'ease-out' });
+      }
       $('nav a', sidebar)?.focus();
     }
   });
@@ -161,6 +173,10 @@ export function initializeScreen(slug) {
   initializeShell(slug);
   for (const link of $$('nav a[href]')) {
     if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+  }
+  const activeLink = $('nav a[aria-current="page"]');
+  if (activeLink && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    animate(activeLink, { opacity: [0.7, 1], x: [-4, 0] }, { duration: 0.2, ease: 'ease-out' });
   }
   for (const action of $$('button:not([aria-label])')) {
     if (!action.textContent.trim()) action.setAttribute('aria-label', 'Action');
