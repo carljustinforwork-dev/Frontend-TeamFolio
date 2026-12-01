@@ -92,11 +92,14 @@ function initializeShell(slug) {
   scrim.setAttribute('aria-label', 'Close workspace navigation');
   scrim.hidden = true;
   sidebar.parentElement.append(scrim);
+  let desktopSidebarVisible = true;
+  let sidebarAnimation;
   menu.setAttribute('aria-controls', sidebar.id);
   menu.setAttribute('aria-expanded', 'false');
   const closeMenu = () => {
     if (!('open' in sidebar.dataset)) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    sidebarAnimation?.stop();
     const finish = () => {
       delete sidebar.dataset.open;
       menu.setAttribute('aria-expanded', 'false');
@@ -108,6 +111,7 @@ function initializeShell(slug) {
     if (reduceMotion) finish();
     else {
       const sidebarExit = animate(sidebar, { opacity: [1, 0], x: ['0%', '-100%'] }, { duration: 0.2, ease: 'ease-out' });
+      sidebarAnimation = sidebarExit;
       animate(scrim, { opacity: [1, 0] }, { duration: 0.16, ease: 'ease-out' });
       sidebarExit.finished.then(finish);
     }
@@ -115,19 +119,22 @@ function initializeShell(slug) {
   bind(scrim, closeMenu);
   bind(menu, () => {
     if (window.matchMedia('(min-width: 1024px)').matches) {
-      const collapsed = 'navCollapsed' in sidebar.parentElement.dataset;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (collapsed) {
+      sidebarAnimation?.stop();
+      if (!desktopSidebarVisible) {
+        desktopSidebarVisible = true;
         delete sidebar.parentElement.dataset.navCollapsed;
         menu.setAttribute('aria-label', 'Hide workspace navigation');
         menu.setAttribute('aria-expanded', 'true');
-        if (!reduceMotion) animate(sidebar, { opacity: [0, 1], x: ['-100%', '0%'] }, { duration: 0.22, ease: 'ease-out' });
+        sidebar.style.removeProperty('opacity');
+        sidebar.style.removeProperty('transform');
+        if (!reduceMotion) sidebarAnimation = animate(sidebar, { opacity: [0, 1], x: ['-100%', '0%'] }, { duration: 0.22, ease: 'ease-out' });
       } else {
+        desktopSidebarVisible = false;
         menu.setAttribute('aria-label', 'Show workspace navigation');
         menu.setAttribute('aria-expanded', 'false');
-        const finish = () => { sidebar.parentElement.dataset.navCollapsed = ''; };
-        if (reduceMotion) finish();
-        else animate(sidebar, { opacity: [1, 0], x: ['0%', '-100%'] }, { duration: 0.2, ease: 'ease-out' }).finished.then(finish);
+        sidebar.parentElement.dataset.navCollapsed = '';
+        if (!reduceMotion) sidebarAnimation = animate(sidebar, { opacity: [1, 0], x: ['0%', '-100%'] }, { duration: 0.2, ease: 'ease-out' });
       }
       return;
     }
@@ -137,7 +144,7 @@ function initializeShell(slug) {
       menu.setAttribute('aria-expanded', 'true');
       scrim.hidden = false;
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        animate(sidebar, { opacity: [0, 1], x: ['-100%', '0%'] }, { duration: 0.22, ease: 'ease-out' });
+        sidebarAnimation = animate(sidebar, { opacity: [0, 1], x: ['-100%', '0%'] }, { duration: 0.22, ease: 'ease-out' });
         animate(scrim, { opacity: [0, 1] }, { duration: 0.18, ease: 'ease-out' });
       }
       $('nav a', sidebar)?.focus();
