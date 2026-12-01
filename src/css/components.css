@@ -8,10 +8,9 @@
   .teamfolio-icon-button svg { width: 20px; height: 20px; }
   .teamfolio-mobile-menu { display: none; }
   .teamfolio-nav-toggle {
-    position: fixed;
-    top: 16px;
-    left: 228px;
-    z-index: 60;
+    position: relative;
+    flex: 0 0 auto;
+    z-index: 2;
     touch-action: manipulation;
     border: 1px solid var(--color-light-outline);
     background: var(--color-light-surface);
@@ -131,7 +130,7 @@
     width: min(90vw, 17rem); min-height: 0; overflow-y: auto; box-shadow: 0 8px 30px #0f172a33;
   }
   .teamfolio-mobile-menu { display: inline-grid; }
-  .teamfolio-nav-toggle { top: 12px; left: 12px; }
+  .teamfolio-nav-toggle { margin-inline-end: 4px; }
   .teamfolio-project-context { margin-top: 0; }
   .teamfolio-shell > aside[data-open] { transform: translateX(0); }
   .teamfolio-shell > div { min-width: 0; }
@@ -145,8 +144,6 @@
 }
 @media (min-width: 1024px) {
   .teamfolio-mobile-menu { display: inline-grid; }
-  .teamfolio-shell[data-nav-collapsed] .teamfolio-nav-toggle { left: 16px; }
-  .teamfolio-shell[data-nav-collapsed] > div > header { padding-left: 76px; }
   .teamfolio-shell > aside { transition: width 220ms var(--ease-state-change), flex-basis 220ms var(--ease-state-change), padding 220ms var(--ease-state-change), border-color 220ms var(--ease-state-change); }
   .teamfolio-shell[data-nav-collapsed] > aside { width: 0; flex-basis: 0; min-width: 0; padding-inline: 0; border-color: transparent; overflow: hidden; pointer-events: none; }
   .teamfolio-nav-scrim { display: none; }

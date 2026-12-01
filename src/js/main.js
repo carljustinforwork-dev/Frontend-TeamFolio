@@ -97,7 +97,8 @@ function initializeShell(slug) {
   scrim.type = 'button';
   scrim.setAttribute('aria-label', 'Close workspace navigation');
   scrim.hidden = true;
-  sidebar.parentElement.append(menu, scrim);
+  sidebar.parentElement.append(scrim);
+  header.firstElementChild?.prepend(menu);
   let desktopSidebarVisible = true;
   let sidebarAnimation;
   const navLinks = $$('nav a', sidebar);
