@@ -27,9 +27,8 @@
   }
   .teamfolio-project-context > :last-child {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
     font-family: var(--font-label);
     font-size: 0.95rem;
     font-weight: 600;
@@ -137,6 +136,7 @@
   .teamfolio-shell > aside[data-open] { transform: translateX(0); }
   .teamfolio-shell > div { min-width: 0; }
   .teamfolio-shell > div > header, .teamfolio-shell main { padding-inline: 16px; }
+  .teamfolio-shell > div > header { padding-left: 68px; }
   .teamfolio-shell > div > header [type=search] { max-width: min(30vw, 12rem); }
   .teamfolio-shell > div > header { gap: 4px; min-width: 0; }
   .teamfolio-shell > div > header .teamfolio-quick-controls { gap: 2px; }
@@ -146,6 +146,7 @@
 @media (min-width: 1024px) {
   .teamfolio-mobile-menu { display: inline-grid; }
   .teamfolio-shell[data-nav-collapsed] .teamfolio-nav-toggle { left: 16px; }
+  .teamfolio-shell[data-nav-collapsed] > div > header { padding-left: 76px; }
   .teamfolio-shell > aside { transition: width 220ms var(--ease-state-change), flex-basis 220ms var(--ease-state-change), padding 220ms var(--ease-state-change), border-color 220ms var(--ease-state-change); }
   .teamfolio-shell[data-nav-collapsed] > aside { width: 0; flex-basis: 0; min-width: 0; padding-inline: 0; border-color: transparent; overflow: hidden; pointer-events: none; }
   .teamfolio-nav-scrim { display: none; }
