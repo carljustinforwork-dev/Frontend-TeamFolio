@@ -14,6 +14,13 @@ pnpm build
 pnpm preview
 ```
 
+If `pnpm` is not available in PowerShell, use the Node.js package manager that is already installed:
+
+```powershell
+npm install
+npm run dev
+```
+
 Open the URL printed by Vite. Visiting the root URL opens `index.html`, which redirects to the Teamfolio splash screen. Use the landing page to sign up or sign in with the sample fields, then select a role. The demo verification code is `123456`. The sample invitation code is `SCMS-2026-IT`. To switch roles after onboarding, open the account menu in a workspace.
 
 In VS Code, open the `teamfolio` folder and run `pnpm dev` in the integrated terminal. Open Vite's **Local** HTTP URL in your browser. VS Code's direct preview of `index.html` uses a `file://` URL, which can trigger the trusted-folder error and bypasses Vite's module and CSS processing.
