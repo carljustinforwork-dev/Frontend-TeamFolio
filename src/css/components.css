@@ -115,6 +115,8 @@
   .teamfolio-data-table { min-width: 40rem; overflow-wrap: normal; }
 }
 @media (min-width: 1024px) {
+  .teamfolio-mobile-menu { display: inline-grid; }
+  .teamfolio-shell[data-nav-collapsed] > aside { display: none; }
   .teamfolio-nav-scrim { display: none; }
 }
 @media (max-width: 540px) {

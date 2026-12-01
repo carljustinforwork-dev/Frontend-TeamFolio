@@ -114,6 +114,23 @@ function initializeShell(slug) {
   };
   bind(scrim, closeMenu);
   bind(menu, () => {
+    if (window.matchMedia('(min-width: 1024px)').matches) {
+      const collapsed = 'navCollapsed' in sidebar.parentElement.dataset;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (collapsed) {
+        delete sidebar.parentElement.dataset.navCollapsed;
+        menu.setAttribute('aria-label', 'Hide workspace navigation');
+        menu.setAttribute('aria-expanded', 'true');
+        if (!reduceMotion) animate(sidebar, { opacity: [0, 1], x: ['-100%', '0%'] }, { duration: 0.22, ease: 'ease-out' });
+      } else {
+        menu.setAttribute('aria-label', 'Show workspace navigation');
+        menu.setAttribute('aria-expanded', 'false');
+        const finish = () => { sidebar.parentElement.dataset.navCollapsed = ''; };
+        if (reduceMotion) finish();
+        else animate(sidebar, { opacity: [1, 0], x: ['0%', '-100%'] }, { duration: 0.2, ease: 'ease-out' }).finished.then(finish);
+      }
+      return;
+    }
     if ('open' in sidebar.dataset) closeMenu();
     else {
       sidebar.dataset.open = '';
@@ -126,6 +143,7 @@ function initializeShell(slug) {
       $('nav a', sidebar)?.focus();
     }
   });
+  menu.setAttribute('aria-label', 'Hide workspace navigation');
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && 'open' in sidebar.dataset) {
       closeMenu();
