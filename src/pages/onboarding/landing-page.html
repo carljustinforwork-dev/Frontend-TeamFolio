@@ -1,0 +1,205 @@
+<!DOCTYPE html><html data-screen="landing-page" lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teamfolio — Academic project workspace</title>
+  
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="./landing-page.css">
+  <script type="module" src="./landing-page.js"></script>
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-tf-lg h-16 flex items-center justify-between gap-tf-md">
+        <a href="splash-screen.html" class="flex items-center gap-tf-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center">
+            <svg class="w-5 h-5 text-light-on-primary" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="6" y="8" width="20" height="24" rx="4" fill="currentColor" fill-opacity="0.28" />
+              <rect x="12" y="6" width="22" height="26" rx="4" fill="currentColor" />
+              <path d="M18 14H28M18 19H28M18 24H24" stroke="#315DEB" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Teamfolio</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-tf-xl">
+          <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition duration-state-change ease-state-change">Features</a>
+          <a href="#preview" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition duration-state-change ease-state-change">Workspace Preview</a>
+          <a href="#roles" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition duration-state-change ease-state-change">For Students &amp; Faculty</a>
+        </nav>
+
+        <div class="flex items-center gap-tf-sm">
+          <a href="login.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-tf-md py-tf-sm min-h-10 rounded bg-light-surface text-light-on-surface border border-light-outline font-label text-label-lg hover:bg-light-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Log In</span>
+          </a>
+          <a href="signup.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="teamfolio-action inline-flex items-center justify-center px-tf-md py-tf-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Sign Up</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Project introduction -->
+      <section class="landing-hero bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-tf-lg py-tf-2xl grid grid-cols-1 lg:grid-cols-12 gap-tf-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-tf-lg">
+            <p class="hero-category">Academic collaboration</p>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+              Group projects, from draft to deadline.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              Plan milestones, submit drafts, and review feedback in one workspace for students and faculty.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-tf-md pt-tf-xs">
+              <a href="signup.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="teamfolio-action inline-flex items-center justify-center gap-tf-sm px-tf-lg py-tf-sm min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Sign Up Free</span>
+                <svg class="teamfolio-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+              <a href="login.html" data-component-id="button-hero-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-tf-lg py-tf-sm min-h-11 rounded bg-light-surface text-light-on-surface border border-light-outline font-label text-label-lg hover:bg-light-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Log In</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="hero-project">
+              <img src="/assets/images/student-collaboration.jpg" alt="A group collaborating around laptops" class="hero-photo">
+              <a class="hero-preview" href="#preview">
+                <span><small>Explore a sample project</small><strong>Smart Campus Management System</strong></span>
+                <span class="material-symbols-outlined" aria-hidden="true">south</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Highlights -->
+      <section id="features" class="max-w-7xl mx-auto px-tf-lg py-tf-2xl">
+        <div class="flex flex-col gap-tf-xs mb-tf-xl max-w-2xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Inside your team workspace
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+            Follow each milestone from the first assignment to the final review.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-tf-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-tf-lg flex flex-col gap-tf-md">
+            <div class="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">view_kanban</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Organize milestones</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Break capstones and research papers into clear phases with shared deadlines.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-tf-lg flex flex-col gap-tf-md">
+            <div class="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">rate_review</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Share &amp; review work</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Upload drafts, receive constructive feedback, and approve final deliverables in one place.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-tf-lg flex flex-col gap-tf-md">
+            <div class="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">trending_up</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Track team progress</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Spot upcoming deadlines early and see how each milestone moves the team forward.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-tf-lg flex flex-col gap-tf-md">
+            <div class="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Visible contributions</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Give teammates and professors a transparent, supportive record of everyone's work.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Live Dashboard Preview Section -->
+      <section id="preview" class="max-w-7xl mx-auto px-tf-lg pb-tf-2xl">
+        <div class="bg-light-surface border border-light-outline-variant rounded-md p-tf-lg md:p-tf-xl flex flex-col gap-tf-lg">
+          <div class="flex flex-wrap items-center justify-between gap-tf-md pb-tf-md border-b border-light-outline-variant">
+            <div class="flex flex-col gap-tf-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Dashboard Preview</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Smart Campus Management System</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Bachelor of Science in Information Technology • Due Dec 14, 2026</p>
+            </div>
+            <div class="flex items-center gap-tf-md">
+              <div class="flex -space-x-2">
+                <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container border-2 border-light-surface flex items-center justify-center font-label text-label-md">AM</div>
+                <div class="w-9 h-9 rounded-full bg-approved-container text-on-approved-container border-2 border-light-surface flex items-center justify-center font-label text-label-md">SC</div>
+                <div class="w-9 h-9 rounded-full bg-needs-review-container text-on-needs-review-container border-2 border-light-surface flex items-center justify-center font-label text-label-md">DR</div>
+                <div class="w-9 h-9 rounded-full bg-neutral-container text-on-neutral-container border-2 border-light-surface flex items-center justify-center font-label text-label-md">MS</div>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">68% Complete</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-tf-lg">
+            <div class="rounded-md bg-light-surface-low border border-light-outline-variant p-tf-md flex flex-col gap-tf-sm">
+              <div class="flex items-center justify-between gap-tf-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Literature Review</span>
+                <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-approved-container text-on-approved-container font-label text-label-md">
+                  <span class="w-1.5 h-1.5 rounded-full bg-approved" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md">Approved</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sarah Chen • 18 sources synthesized</p>
+            </div>
+
+            <div class="rounded-md bg-light-surface-low border border-light-outline-variant p-tf-md flex flex-col gap-tf-sm">
+              <div class="flex items-center justify-between gap-tf-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">System Design</span>
+                <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-needs-review-container text-on-needs-review-container font-label text-label-md">
+                  <span class="w-1.5 h-1.5 rounded-full bg-needs-review" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md">Needs Review</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Alex Morgan • Architecture diagram v2</p>
+            </div>
+
+            <div class="rounded-md bg-light-surface-low border border-light-outline-variant p-tf-md flex flex-col gap-tf-sm">
+              <div class="flex items-center justify-between gap-tf-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Development Sprint</span>
+                <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-approved-container text-on-approved-container font-label text-label-md">
+                  <span class="w-1.5 h-1.5 rounded-full bg-approved" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md">On Track</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Daniel Reyes &amp; Mia Santos • API module</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="roles" class="bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-tf-lg py-tf-lg flex flex-wrap items-center justify-between gap-tf-md">
+        <div class="flex items-center gap-tf-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Teamfolio</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">— Every contribution tells a story.</span>
+        </div>
+        <div class="flex items-center gap-tf-lg">
+          <a href="role-selection.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">For Students</a>
+          <a href="role-selection.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">For Professors</a>
+          <a href="signup.html" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Get Started</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
+

@@ -1,0 +1,14 @@
+.notif-row { position: relative; }
+.notif-row[class~="bg-light-primary-container/30"]::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem auto 1.25rem 0;
+  width: 3px;
+  background: var(--color-light-primary);
+}
+.notif-row > a { display: inline-flex; align-items: center; min-height: 44px; }
+#mark-read-btn:disabled { background: var(--color-light-surface-low); color: var(--color-light-on-surface-variant); }
+@media (max-width: 600px) {
+  .notif-row { display: grid; gap: 0; padding: 1rem; }
+  .notif-row > a { justify-self: start; margin-inline-start: calc(2.5rem + var(--spacing-tf-md)); }
+}

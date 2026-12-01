@@ -1,0 +1,244 @@
+<!DOCTYPE html><html data-screen="submit-work" lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Work — Teamfolio</title>
+  
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="./submit-work.css">
+  <script type="module" src="./submit-work.js"></script>
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Left Sidebar (Identical Shell) -->
+    <aside class="w-64 shrink-0 bg-light-surface border-r border-light-outline-variant min-h-screen flex flex-col justify-between p-tf-lg">
+      <div class="flex flex-col gap-tf-xl">
+        <a href="../onboarding/landing-page.html" class="flex items-center gap-tf-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center">
+            <svg class="w-5 h-5 text-light-on-primary" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="6" y="8" width="20" height="24" rx="4" fill="currentColor" fill-opacity="0.28" />
+              <rect x="12" y="6" width="22" height="26" rx="4" fill="currentColor" />
+              <path d="M18 14H28M18 19H28M18 24H24" stroke="#315DEB" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Teamfolio</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-tf-xs">
+          <a href="student-dashboard.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant hover:bg-light-surface-secondary font-label text-label-lg transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="milestone-board.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant hover:bg-light-surface-secondary font-label text-label-lg transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg">Milestones</span>
+          </a>
+          <a href="submit-work.html" aria-current="page" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] symbol-filled" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Submit Work</span>
+          </a>
+          <a href="my-work.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant hover:bg-light-surface-secondary font-label text-label-lg transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">My Work</span>
+          </a>
+          <a href="../shared/contribution-dashboard.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant hover:bg-light-surface-secondary font-label text-label-lg transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Contributions</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-light-surface-low border border-light-outline-variant p-tf-md flex flex-col gap-tf-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Student Member</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">BS Information Technology</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar (Identical Shell) -->
+      <header class="h-16 bg-light-surface border-b border-light-outline-variant px-tf-xl flex items-center justify-between gap-tf-md sticky top-0 z-20">
+        <div class="flex items-center gap-tf-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">folder_shared</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Smart Campus Management System</span>
+        </div>
+
+        <div class="flex items-center gap-tf-md">
+          <div class="relative hidden md:flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-tf-md pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search milestones or files..." aria-label="Search milestones or files" class="w-64 rounded border border-light-outline-variant bg-light-surface-low pl-tf-2xl pr-tf-md py-tf-xs text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          </div>
+
+          <button type="button" aria-label="Notifications (2 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+          </button>
+
+          <div class="flex items-center gap-tf-sm pl-tf-sm border-l border-light-outline-variant">
+            <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">SC</div>
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Sarah Chen</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Member</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-4xl w-full mx-auto px-tf-xl py-tf-xl flex flex-col gap-tf-xl teamfolio-workspace">
+        <header class="flex flex-col gap-tf-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Submit your work
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+            Upload your contribution and send it to your team leader for review.
+          </p>
+        </header>
+
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-tf-xl flex flex-col gap-tf-xl">
+          <!-- Submission Details -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-tf-md">
+            <label class="flex flex-col gap-tf-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Project</span>
+              <select class="w-full rounded border border-light-outline bg-light-surface px-tf-md py-tf-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                <option selected>Smart Campus Management System</option>
+                <option>Campus Energy Audit Research</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-tf-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Milestone</span>
+              <select class="w-full rounded border border-light-outline bg-light-surface px-tf-md py-tf-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                <option selected>System Design (Due Dec 3)</option>
+                <option>Development (Due Dec 4)</option>
+                <option>Testing &amp; Evaluation (Due Dec 6)</option>
+                <option>Final Documentation (Due Dec 12)</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-tf-xs md:col-span-2">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Submission title</span>
+              <input type="text" value="Architecture Diagram & ERD v3 (With Auth Gateway)" class="w-full rounded border border-light-outline bg-light-surface px-tf-md py-tf-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-tf-xs md:col-span-2">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Description (optional)</span>
+              <textarea rows="2" class="w-full rounded border border-light-outline bg-light-surface px-tf-md py-tf-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">Added OAuth2 authentication gateway and labeled the PostgreSQL read-replica cluster as requested.</textarea>
+            </label>
+          </section>
+
+          <!-- Drag and Drop Upload Zone -->
+          <section class="flex flex-col gap-tf-md">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Files &amp; Links</span>
+            <div class="rounded-md border-2 border-dashed border-light-primary bg-light-primary-container p-tf-xl flex flex-col items-center text-center gap-tf-md">
+              <div class="w-12 h-12 rounded-full bg-light-surface text-light-primary flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_upload</span>
+              </div>
+              <div class="flex flex-col gap-tf-xs">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Drag and drop files here, or <button type="button" class="text-light-primary underline">browse your computer</button>
+                </p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Maximum file size 50 MB per upload.
+                </p>
+              </div>
+              <!-- Supported Formats -->
+              <div class="flex flex-wrap items-center justify-center gap-tf-xs pt-tf-xs">
+                <span class="px-tf-sm py-tf-xs rounded-sm bg-light-surface text-light-on-surface-variant font-label text-label-md">PDF</span>
+                <span class="px-tf-sm py-tf-xs rounded-sm bg-light-surface text-light-on-surface-variant font-label text-label-md">DOCX</span>
+                <span class="px-tf-sm py-tf-xs rounded-sm bg-light-surface text-light-on-surface-variant font-label text-label-md">Images</span>
+                <span class="px-tf-sm py-tf-xs rounded-sm bg-light-surface text-light-on-surface-variant font-label text-label-md">Videos</span>
+                <span class="px-tf-sm py-tf-xs rounded-sm bg-light-surface text-light-on-surface-variant font-label text-label-md">PowerPoint</span>
+                <span class="px-tf-sm py-tf-xs rounded-sm bg-light-surface text-light-on-surface-variant font-label text-label-md">Spreadsheets</span>
+                <span class="px-tf-sm py-tf-xs rounded-sm bg-light-surface text-light-on-surface-variant font-label text-label-md">Code</span>
+                <span class="px-tf-sm py-tf-xs rounded-sm bg-light-surface text-light-on-surface-variant font-label text-label-md">External Links</span>
+              </div>
+            </div>
+
+            <!-- Uploaded File Cards -->
+            <div class="flex flex-col gap-tf-sm">
+              <!-- Completed Upload -->
+              <div class="rounded-md border border-light-outline-variant bg-light-surface-low p-tf-md flex items-center justify-between gap-tf-md">
+                <div class="flex items-center gap-tf-md min-w-0 flex-1">
+                  <div class="w-10 h-10 rounded bg-behind-container text-on-behind-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">picture_as_pdf</span>
+                  </div>
+                  <div class="flex flex-col gap-tf-xs flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-tf-sm">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Campus_Architecture_v3.pdf</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-approved-container tabular-nums shrink-0">2.4 MB • Uploaded</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-light-surface-high overflow-hidden">
+                      <div class="h-full rounded-full bg-approved submit-work-style-2"></div>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" aria-label="Remove Campus_Architecture_v3.pdf" class="p-tf-xs rounded text-light-on-surface-variant hover:text-light-error">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+
+              <!-- In-Progress Upload -->
+              <div class="rounded-md border border-light-outline-variant bg-light-surface-low p-tf-md flex items-center justify-between gap-tf-md">
+                <div class="flex items-center gap-tf-md min-w-0 flex-1">
+                  <div class="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">image</span>
+                  </div>
+                  <div class="flex flex-col gap-tf-xs flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-tf-sm">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">ERD_Auth_Gateway.png</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums shrink-0">840 KB • 68%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-light-surface-high overflow-hidden">
+                      <div class="h-full rounded-full bg-light-primary submit-work-style-3"></div>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" aria-label="Cancel upload" class="p-tf-xs rounded text-light-on-surface-variant hover:text-light-error">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Submission Note for Leader -->
+          <label class="flex flex-col gap-tf-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Note for team leader (Alex Morgan)</span>
+            <textarea rows="2" class="w-full rounded border border-light-outline bg-light-surface px-tf-md py-tf-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none" placeholder="Let Alex know what changed or what needs extra eyes...">Hi Alex! Updated the diagram with the OAuth2 gateway and read-replica labels. Ready for your review.</textarea>
+          </label>
+
+          <!-- Success Confirmation Banner (Hidden until clicked) -->
+          <div id="submit-success-banner" class="hidden rounded-md bg-approved-container text-on-approved-container p-tf-md flex items-center justify-between gap-tf-md">
+            <div class="flex items-center gap-tf-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Work submitted! Alex Morgan has been notified for review.</span>
+            </div>
+            <a href="my-work.html" class="font-label text-label-md underline shrink-0">View in My Work</a>
+          </div>
+
+          <!-- Actions -->
+          <footer class="flex flex-wrap items-center justify-between gap-tf-md pt-tf-md border-t border-light-outline-variant">
+            <a href="student-dashboard.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface">
+              Cancel
+            </a>
+            <div class="flex items-center gap-tf-sm">
+              <button type="button" class="inline-flex items-center justify-center px-tf-lg py-tf-sm min-h-11 rounded bg-light-surface text-light-on-surface border border-light-outline font-label text-label-lg hover:bg-light-surface-secondary">
+                Save Draft
+              </button>
+              <button type="button" id="submit-review-btn" class="teamfolio-action inline-flex items-center justify-center gap-tf-sm px-tf-xl py-tf-sm min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                <span>Submit for Review</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  
+
+
+</body></html>
+

@@ -1,0 +1,118 @@
+<!DOCTYPE html><html data-screen="request-changes" lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Changes Feedback — Teamfolio</title>
+  
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="./request-changes.css">
+  <script type="module" src="./request-changes.js"></script>
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between px-tf-lg py-tf-xl">
+    <!-- Contextual Header -->
+    <header class="max-w-2xl w-full mx-auto flex items-center justify-between gap-tf-md">
+      <a href="review-queue.html" class="inline-flex items-center gap-tf-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Back to Review Queue</span>
+      </a>
+      <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-needs-review-container text-on-needs-review-container font-label text-label-md">
+        <span class="w-1.5 h-1.5 rounded-full bg-needs-review" aria-hidden="true"></span>
+        <span>Requesting Changes</span>
+      </span>
+    </header>
+
+    <!-- Focused Feedback Modal Card -->
+    <main class="max-w-2xl w-full mx-auto my-tf-xl">
+      <article class="bg-light-surface border border-light-outline-variant rounded-md p-tf-xl flex flex-col gap-tf-lg">
+        <header class="flex items-start justify-between gap-tf-md pb-tf-md border-b border-light-outline-variant">
+          <div class="flex flex-col gap-tf-xs">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              Request Changes
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Send clear, supportive revision feedback to <span class="font-label text-light-on-surface">Sarah Chen</span>.
+            </p>
+          </div>
+          <a href="review-queue.html" aria-label="Close modal" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </a>
+        </header>
+
+        <!-- Submission Summary Pill -->
+        <div class="rounded-md bg-light-surface-low border border-light-outline-variant p-tf-md flex items-center justify-between gap-tf-md">
+          <div class="flex items-center gap-tf-md">
+            <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">SC</div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Architecture Diagram &amp; ERD v3</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Milestone: System Design • Campus_Architecture_v3.pdf</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="flex flex-col gap-tf-md">
+          <!-- Required Feedback Comment -->
+          <label class="flex flex-col gap-tf-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Feedback comment</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Required</span>
+            </div>
+            <textarea rows="4" required class="w-full rounded border border-light-outline bg-light-surface px-tf-md py-tf-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">Nice work adding the OAuth2 gateway and read-replica labels! Before we finalize System Design, please add the token-expiry refresh flow and label the error-handling fallback path between the portal and gateway.</textarea>
+          </label>
+
+          <!-- Additional Revision Checklist -->
+          <div class="flex flex-col gap-tf-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Additional instructions (optional)</span>
+            <div class="rounded-md border border-light-outline-variant bg-light-surface-low p-tf-md flex flex-col gap-tf-sm">
+              <label class="flex items-center gap-tf-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Include OAuth2 token refresh sequence</span>
+              </label>
+              <label class="flex items-center gap-tf-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Label fallback path when IoT sensor feed times out</span>
+              </label>
+              <label class="flex items-center gap-tf-sm cursor-pointer">
+                <input type="checkbox" class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Update ERD foreign key arrows on Page 2</span>
+              </label>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-tf-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Suggested revision target</span>
+            <input type="date" value="2026-12-03" class="w-full rounded border border-light-outline bg-light-surface px-tf-md py-tf-sm text-body-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          </label>
+        </form>
+
+        <!-- Confirmation Banner -->
+        <div id="feedback-sent-banner" class="hidden rounded bg-needs-review-container text-on-needs-review-container p-tf-md flex items-center gap-tf-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mark_email_read</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Feedback sent! Status updated to Needs Changes and Sarah Chen was notified.</span>
+        </div>
+
+        <footer class="flex items-center justify-end gap-tf-sm pt-tf-md border-t border-light-outline-variant">
+          <a href="review-queue.html" class="inline-flex items-center justify-center px-tf-lg py-tf-sm min-h-11 rounded bg-light-surface text-light-on-surface border border-light-outline font-label text-label-lg hover:bg-light-surface-secondary">
+            Cancel
+          </a>
+          <button type="button" id="submit-feedback-btn" class="teamfolio-action inline-flex items-center justify-center gap-tf-xs px-tf-xl py-tf-sm min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            <span>Submit Feedback</span>
+          </button>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="max-w-2xl w-full mx-auto text-center">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">
+        Teamfolio — Constructive feedback keeps every milestone moving forward.
+      </p>
+    </footer>
+  </div>
+
+  
+
+
+</body></html>
+

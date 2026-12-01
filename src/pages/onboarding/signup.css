@@ -1,0 +1,2 @@
+/* This screen uses shared styling and Tailwind utilities. */
+@media (max-width: 540px) { body > div > header { flex-wrap: wrap; } }

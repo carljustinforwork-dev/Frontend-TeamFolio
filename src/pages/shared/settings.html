@@ -1,0 +1,146 @@
+<!DOCTYPE html><html data-screen="settings" lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Teamfolio</title>
+  
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="./settings.css">
+  <script type="module" src="./settings.js"></script>
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Left Sidebar -->
+    <aside class="w-64 shrink-0 bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant dark:border-dark-outline-variant min-h-screen flex flex-col justify-between p-tf-lg">
+      <div class="flex flex-col gap-tf-xl">
+        <a href="../onboarding/landing-page.html" class="flex items-center gap-tf-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center">
+            <svg class="w-5 h-5 text-light-on-primary" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="6" y="8" width="20" height="24" rx="4" fill="currentColor" fill-opacity="0.28" />
+              <rect x="12" y="6" width="22" height="26" rx="4" fill="currentColor" />
+              <path d="M18 14H28M18 19H28M18 24H24" stroke="#315DEB" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Teamfolio</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-tf-xs">
+          <a href="../student/student-dashboard.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../student/milestone-board.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg">Milestones</span>
+          </a>
+          <a href="notifications.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-secondary dark:hover:bg-dark-surface-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg">Notifications</span>
+          </a>
+          <a href="settings.html" aria-current="page" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] symbol-filled" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-light-surface-low dark:bg-dark-surface-low border border-light-outline-variant dark:border-dark-outline-variant p-tf-md flex flex-col gap-tf-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Student Member</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">BS Information Technology</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-tf-xl flex items-center justify-between gap-tf-md sticky top-0 z-20">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Account &amp; Workspace Settings</span>
+        <div class="flex items-center gap-tf-sm">
+          <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">SC</div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Sarah Chen</span>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-4xl w-full mx-auto px-tf-xl py-tf-xl flex flex-col gap-tf-xl teamfolio-workspace">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Settings</h1>
+
+        <!-- Personal Profile & Account -->
+        <section class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-tf-xl flex flex-col gap-tf-lg">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Personal Profile</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-tf-md">
+            <label class="flex flex-col gap-tf-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Full name</span>
+              <input type="text" value="Sarah Chen" class="rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-low px-tf-md py-tf-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+            </label>
+            <label class="flex flex-col gap-tf-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Academic email</span>
+              <input type="email" value="sarah.chen@university.edu" class="rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-low px-tf-md py-tf-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+            </label>
+            <label class="flex flex-col gap-tf-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Institution</span>
+              <input type="text" value="Pacific State University" class="rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-low px-tf-md py-tf-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+            </label>
+            <label class="flex flex-col gap-tf-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Course</span>
+              <input type="text" value="BS Information Technology" class="rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-low px-tf-md py-tf-sm text-body-md text-light-on-surface dark:text-dark-on-surface">
+            </label>
+          </div>
+        </section>
+
+        <!-- Appearance (Light & Dark Mode) -->
+        <section class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-tf-xl flex flex-col gap-tf-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Appearance</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Light mode is the default for academic readability. Switch to dark mode anytime for late-night study sessions.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-tf-md pt-tf-xs">
+            <button type="button" id="theme-light-btn" class="rounded-md border-2 border-light-primary bg-light-primary-container p-tf-md text-left flex items-center justify-between">
+              <div class="flex items-center gap-tf-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">light_mode</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Light Mode</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Default</span>
+            </button>
+            <button type="button" id="theme-dark-btn" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-low dark:bg-dark-surface-low p-tf-md text-left flex items-center justify-between hover:border-light-primary">
+              <div class="flex items-center gap-tf-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">dark_mode</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Dark Mode</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Optional</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Notification Preferences & Security -->
+        <section class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-tf-xl flex flex-col gap-tf-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Notification Preferences &amp; Security</h2>
+          <div class="flex flex-col gap-tf-sm">
+            <label class="flex items-center justify-between py-tf-xs cursor-pointer">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Email me when a leader approves or requests changes</span>
+              <input type="checkbox" checked class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+            </label>
+            <label class="flex items-center justify-between py-tf-xs cursor-pointer">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Upcoming milestone deadline reminders (48 hours before)</span>
+              <input type="checkbox" checked class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+            </label>
+            <label class="flex items-center justify-between py-tf-xs cursor-pointer">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Two-factor authentication (2FA)</span>
+              <input type="checkbox" class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+            </label>
+          </div>
+
+          <div class="flex justify-end pt-tf-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" class="teamfolio-action px-tf-xl py-tf-sm min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95">
+              Save Preferences
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  
+
+
+</body></html>
+

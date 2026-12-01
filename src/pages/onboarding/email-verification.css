@@ -1,0 +1,8 @@
+/* This screen uses shared styling and Tailwind utilities. */
+@media (max-width: 540px) {
+  body > div > header { flex-wrap: wrap; justify-content: center; }
+  [aria-label="Preview verification state"] { max-width: 100%; flex-wrap: wrap; justify-content: center; }
+  main > article { padding: 18px; }
+  [aria-label="6-digit verification code"] { gap: 4px; width: 100%; }
+  .otp-box { width: min(39px, 14%); min-width: 0; }
+}
