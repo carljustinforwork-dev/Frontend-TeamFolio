@@ -16,6 +16,23 @@
     background: var(--color-light-surface);
     box-shadow: 0 4px 12px rgb(15 23 42 / 14%);
   }
+  .teamfolio-project-context {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-tf-sm);
+    margin: 0 0 var(--spacing-tf-lg);
+    padding: var(--spacing-tf-sm) 0;
+    color: var(--color-light-on-surface);
+  }
+  .teamfolio-project-context > :last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-label);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
   .teamfolio-action {
     min-height: 48px;
     padding: 12px 22px;
@@ -115,6 +132,7 @@
   }
   .teamfolio-mobile-menu { display: inline-grid; }
   .teamfolio-nav-toggle { top: 12px; left: 12px; }
+  .teamfolio-project-context { margin-top: 3.5rem; }
   .teamfolio-shell > aside[data-open] { transform: translateX(0); }
   .teamfolio-shell > div { min-width: 0; }
   .teamfolio-shell > div > header, .teamfolio-shell main { padding-inline: 16px; }

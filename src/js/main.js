@@ -85,6 +85,12 @@ function initializeShell(slug) {
   if (!header) return;
   sidebar.parentElement.classList.add('teamfolio-shell');
   sidebar.id ||= 'workspace-navigation';
+  const projectContext = header.firstElementChild;
+  if (projectContext?.textContent.includes('Smart Campus Management System')) {
+    projectContext.classList.add('teamfolio-project-context');
+    const navigation = $('nav', sidebar);
+    navigation?.parentElement?.insertBefore(projectContext, navigation);
+  }
   const tools = element('div', '', 'teamfolio-quick-controls');
   const menu = button('Workspace navigation', 'menu', 'teamfolio-mobile-menu teamfolio-nav-toggle');
   const scrim = element('button', '', 'teamfolio-nav-scrim');
@@ -194,7 +200,7 @@ function initializeShell(slug) {
     const home = $('a[href*="student-dashboard"]', nav);
     if (home) home.href = route(dashboard());
   }
-  createIcons({ icons: { Menu, UserRound, Bell }, attrs: { 'aria-hidden': 'true' }, root: tools });
+  createIcons({ icons: { Menu, UserRound, Bell }, attrs: { 'aria-hidden': 'true' }, root: sidebar.parentElement });
 }
 
 export function initializeScreen(slug) {
