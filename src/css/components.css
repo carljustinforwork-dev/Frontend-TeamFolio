@@ -12,6 +12,7 @@
     top: 16px;
     left: 228px;
     z-index: 60;
+    touch-action: manipulation;
     border: 1px solid var(--color-light-outline);
     background: var(--color-light-surface);
     box-shadow: 0 4px 12px rgb(15 23 42 / 14%);
@@ -132,7 +133,7 @@
   }
   .teamfolio-mobile-menu { display: inline-grid; }
   .teamfolio-nav-toggle { top: 12px; left: 12px; }
-  .teamfolio-project-context { margin-top: 3.5rem; }
+  .teamfolio-project-context { margin-top: 0; }
   .teamfolio-shell > aside[data-open] { transform: translateX(0); }
   .teamfolio-shell > div { min-width: 0; }
   .teamfolio-shell > div > header, .teamfolio-shell main { padding-inline: 16px; }
