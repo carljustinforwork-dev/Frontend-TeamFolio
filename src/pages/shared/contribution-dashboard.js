@@ -1,6 +1,8 @@
 import { initializeScreen } from '../../js/main.js';
+import { animateCounts } from '../../js/components/count-up.js';
 
 initializeScreen('contribution-dashboard');
+animateCounts();
 import { $$ } from '../../js/components/ui.js';
 const filters = $$('main select');
 const cards = $$('main article').filter(card => card.querySelector('h2'));

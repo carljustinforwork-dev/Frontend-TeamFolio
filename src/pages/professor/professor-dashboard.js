@@ -1,6 +1,8 @@
 import { initializeScreen } from '../../js/main.js';
+import { animateCounts } from '../../js/components/count-up.js';
 
 initializeScreen('professor-dashboard');
+animateCounts();
 import { $$ } from '../../js/components/ui.js';
 import { route } from '../../js/main.js';
 for (const link of $$('main a')) {
