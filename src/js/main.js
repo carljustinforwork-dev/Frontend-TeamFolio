@@ -103,6 +103,32 @@ function wireSearch(search) {
   });
 }
 
+function wirePageTransitions(main) {
+  if (main.dataset.pageTransitions === 'true') return;
+  main.dataset.pageTransitions = 'true';
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sections = [...main.children].filter((child) => child instanceof HTMLElement);
+
+  if (!reduceMotion) {
+    animate(sections, { opacity: [0, 1], y: [10, 0] }, { duration: 0.22, delay: stagger(0.035), ease: 'ease-out' });
+  }
+
+  for (const anchor of $$('a[href]')) {
+    anchor.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (anchor.target === '_blank' || anchor.hasAttribute('download')) return;
+      const destination = new URL(anchor.href, location.href);
+      if (destination.origin !== location.origin || destination.pathname === location.pathname && destination.search === location.search) return;
+      event.preventDefault();
+      if (reduceMotion) {
+        location.assign(destination.href);
+        return;
+      }
+      animate(main, { opacity: [1, 0], y: [0, -8] }, { duration: 0.16, ease: 'ease-out' }).finished.then(() => location.assign(destination.href));
+    });
+  }
+}
+
 function initializeShell(slug) {
   const sidebar = $('.min-h-screen > aside');
   if (!sidebar || sidebar.nextElementSibling?.tagName !== 'DIV') return;
@@ -246,6 +272,7 @@ export function initializeScreen(slug) {
     skip.href = '#'+main.id;
     main.tabIndex = -1;
     document.body.prepend(skip);
+    wirePageTransitions(main);
   }
   for (const anchor of $$('a[href="#"]')) {
     if (anchor.textContent.includes('Contributions')) anchor.href = route('contribution-dashboard');
