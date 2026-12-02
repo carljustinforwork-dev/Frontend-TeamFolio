@@ -273,7 +273,7 @@ export function initializeScreen(slug) {
     skip.href = '#'+main.id;
     main.tabIndex = -1;
     document.body.prepend(skip);
-    wirePageTransitions(main);
+    if (slug !== 'splash-screen') wirePageTransitions(main);
   }
   for (const anchor of $$('a[href="#"]')) {
     if (anchor.textContent.includes('Contributions')) anchor.href = route('contribution-dashboard');
