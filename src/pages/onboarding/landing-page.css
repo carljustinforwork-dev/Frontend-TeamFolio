@@ -1,27 +1,125 @@
 .landing-hero > div {
-  padding-block: clamp(2rem, 6vw, 6rem);
-  gap: clamp(2rem, 5vw, 5rem);
+  display: grid;
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(1.5rem, 3vw, 3rem);
 }
-.hero-category {
+.landing-hero { min-height: calc(100svh - 4rem); display: grid; }
+.hero-intro, .hero-details {
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+}
+@media (min-width: 52rem) {
+  .landing-hero > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+  }
+  .hero-intro {
+    gap: clamp(1.25rem, 2vw, 2rem);
+  }
+  .hero-photo {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  #features {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+  #features > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.hero-emphasis { color: var(--color-light-primary); }
+.landing-faq > div {
+  display: grid;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.landing-faq, #features, #preview { min-height: 100svh; }
+#features, #preview { align-content: center; }
+#preview { padding-block: clamp(3rem, 7vw, 6rem); }
+@media (min-width: 48rem) {
+  .landing-faq > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+.landing-faq h2 {
+  margin-top: .5rem;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.05;
+}
+.faq-intro { max-width: 30rem; margin-top: 1rem; color: var(--color-light-on-surface-variant); }
+.faq-cta { margin-top: 1.5rem; }
+.faq-list { border-top: 1px solid currentColor; padding-top: .25rem; }
+.faq-list details { border-bottom: 1px solid var(--color-light-outline-variant); }
+.faq-list summary {
   display: flex;
   align-items: center;
-  gap: .65rem;
-  color: var(--color-light-on-surface-variant);
-  font: 600 .78rem/1.4 "JetBrains Mono", monospace;
-  letter-spacing: .075em;
-  text-transform: uppercase;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  cursor: pointer;
+  font: 600 1.125rem/1.4 var(--font-body);
+  list-style: none;
 }
-.hero-category::before { content: ""; width: .55rem; height: .55rem; background: var(--color-light-primary); }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "";
+  flex: 0 0 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(currentColor, currentColor) center / .875rem 2px no-repeat,
+              linear-gradient(currentColor, currentColor) center / 2px .875rem no-repeat;
+}
+.faq-list details[open] summary::after {
+  transform: rotate(45deg);
+  background-color: var(--color-light-primary-container);
+}
+.faq-list summary:focus-visible { outline: 2px solid var(--color-light-primary); outline-offset: 2px; }
+.faq-list p { max-width: 65ch; padding-bottom: 1.5rem; line-height: 1.65; color: var(--color-light-on-surface-variant); }
+@media (prefers-reduced-motion: no-preference) {
+  .faq-list summary::after { transition: transform 200ms var(--ease-surface-enter); }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .faq-list details::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: height 200ms var(--ease-surface-enter), opacity 200ms ease,
+                  content-visibility 200ms allow-discrete;
+    }
+    .faq-list details[open]::details-content { height: auto; opacity: 1; }
+  }
+}
+.landing-header a { min-height: 44px; }
+.landing-header nav a { display: inline-flex; align-items: center; }
+@media (max-width: 54rem) {
+  .landing-header { position: static; }
+  .landing-header > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    height: auto;
+    gap: 0 .5rem;
+    padding: .5rem clamp(.75rem, 3vw, 1.5rem) 0;
+  }
+  .landing-header nav {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 .5rem;
+    margin-top: .5rem;
+    border-top: 1px solid var(--color-light-outline-variant);
+  }
+}
 .landing-hero h1 {
-  max-width: 15ch;
-  font-size: clamp(3.25rem, 6.2vw, 6.2rem);
+  max-width: 20ch;
+  font-size: clamp(2.8rem, 5.7vw, 6rem);
   line-height: .99;
   letter-spacing: -.035em;
   text-wrap: balance;
 }
 .landing-hero .font-body { max-width: 45ch; }
 .hero-project { overflow: hidden; border-radius: 4px; background: #172237; color: #fff; }
-.hero-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hero-photo { display: block; width: 100%; height: clamp(12rem, 30vw, 25rem); object-fit: cover; object-position: center 43%; }
 .hero-preview {
   display: flex;
   justify-content: space-between;
@@ -32,11 +130,40 @@
 .hero-preview small { display: block; color: #c4d3e7; font: 500 .75rem/1.5 "JetBrains Mono", monospace; }
 .hero-preview strong { display: block; margin-top: .2rem; font: 600 1.35rem/1.15 var(--font-display); }
 .hero-preview:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+@media (min-width: 45rem) {
+  .hero-project { position: relative; }
+  .hero-preview {
+    position: absolute;
+    inset: auto auto 1.5rem 1.5rem;
+    max-width: calc(100% - 3rem);
+    gap: 2rem;
+    background: #172237;
+  }
+}
 .hero-preview:hover strong { text-decoration: underline; text-underline-offset: .16em; }
 #features, #preview { scroll-margin-top: 5rem; }
+#preview .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+#preview .grid > div > div {
+  flex-wrap: wrap;
+}
+#preview .grid .inline-flex { white-space: nowrap; }
+#roles a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 34rem) {
+  .landing-hero > div, #features, #preview, #roles > div {
+    padding-inline: clamp(.875rem, 4vw, 1.5rem);
+  }
+  #roles > div > div { flex-wrap: wrap; }
+}
 #features article { border: 0; border-radius: 0; border-top: 2px solid var(--color-light-outline); padding-inline: 0; background: transparent; }
 @media (prefers-reduced-motion: no-preference) {
-  .landing-hero h1, .hero-project { animation: hero-in 220ms var(--ease-surface-enter) backwards; }
-  .hero-project { animation-delay: 50ms; }
+  .landing-hero h1, .hero-details, .hero-project { animation: hero-in 220ms var(--ease-surface-enter) backwards; }
+  .hero-details { animation-delay: 40ms; }
+  .hero-project { animation-delay: 80ms; }
   @keyframes hero-in { from { opacity: 0; transform: translateY(8px); } }
 }

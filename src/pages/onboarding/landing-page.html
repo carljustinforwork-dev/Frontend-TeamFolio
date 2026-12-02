@@ -12,7 +12,7 @@
 <body class="bg-light-background text-light-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col">
     <!-- Top Navigation -->
-    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <header class="landing-header sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
       <div class="max-w-7xl mx-auto px-tf-lg h-16 flex items-center justify-between gap-tf-md">
         <a href="splash-screen.html" class="flex items-center gap-tf-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
           <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center">
@@ -45,14 +45,13 @@
     <main class="flex-1">
       <!-- Project introduction -->
       <section class="landing-hero bg-light-surface border-b border-light-outline-variant">
-        <div class="max-w-7xl mx-auto px-tf-lg py-tf-2xl grid grid-cols-1 lg:grid-cols-12 gap-tf-xl items-center">
-          <div class="lg:col-span-6 flex flex-col gap-tf-lg">
-            <p class="hero-category">Academic collaboration</p>
-
+        <div class="max-w-7xl mx-auto px-tf-lg">
+          <div class="hero-intro">
             <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
-              Group projects, from draft to deadline.
+              Academic projects,<br>from draft to <span class="hero-emphasis">deadline.</span>
             </h1>
 
+            <div class="hero-details">
             <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
               Plan milestones, submit drafts, and review feedback in one workspace for students and faculty.
             </p>
@@ -66,9 +65,10 @@
                 <span data-design-text-token="label-lg">Log In</span>
               </a>
             </div>
+            </div>
           </div>
 
-          <div class="lg:col-span-6">
+          <div>
             <div class="hero-project">
               <img src="/assets/images/student-collaboration.jpg" alt="A group collaborating around laptops" class="hero-photo">
               <a class="hero-preview" href="#preview">
@@ -179,6 +179,37 @@
               </div>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Daniel Reyes &amp; Mia Santos • API module</p>
             </div>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="landing-faq bg-light-surface" aria-labelledby="faq-title">
+        <div class="max-w-7xl mx-auto px-tf-lg">
+          <header>
+            <p class="font-label text-light-primary">FAQ</p>
+            <h2 id="faq-title" class="font-display">Getting started</h2>
+            <p class="faq-intro">Students, team leaders, and professors work from the same project record.</p>
+            <a href="signup.html" class="faq-cta teamfolio-action inline-flex items-center justify-center gap-tf-sm bg-light-primary text-light-on-primary">
+              Create an account
+              <svg class="teamfolio-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </header>
+          <div class="faq-list">
+            <details name="project-faq" open>
+              <summary>Which role should I choose?</summary>
+              <p>Choose Student Member to submit your own work, Student Leader to coordinate milestones and review submissions, or Professor to follow team progress.</p>
+            </details>
+            <details name="project-faq">
+              <summary>How do I join my team’s project?</summary>
+              <p>After completing your profile, choose Join Project and enter the invitation code from your team leader.</p>
+            </details>
+            <details name="project-faq">
+              <summary>Where do I submit a draft?</summary>
+              <p>Open the milestone you’re working on, choose the upload action, and select your file. You can find your submission again in My Work.</p>
+            </details>
+            <details name="project-faq">
+              <summary>What happens after I submit work?</summary>
+              <p>Your submission appears in the leader’s review queue. Your leader can approve it or request changes with feedback for your next draft.</p>
+            </details>
           </div>
         </div>
       </section>
