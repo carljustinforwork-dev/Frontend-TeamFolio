@@ -116,7 +116,6 @@ function wirePageTransitions(main) {
   for (const anchor of $$('a[href]')) {
     anchor.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (anchor.dataset.splashSkip !== undefined) return;
       if (anchor.target === '_blank' || anchor.hasAttribute('download')) return;
       const destination = new URL(anchor.href, location.href);
       if (destination.origin !== location.origin || destination.pathname === location.pathname && destination.search === location.search) return;
