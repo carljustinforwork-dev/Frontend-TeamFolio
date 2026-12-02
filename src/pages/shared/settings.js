@@ -3,6 +3,7 @@ initializeScreen('settings');
 
 import { $, $$, byText, bind, announce, validate } from '../../js/components/ui.js';
 import { readState, updateState } from '../../js/services/demo-store.js';
+import { animate } from 'motion';
 
 const fields = $$('main input');
 const state = readState();
@@ -18,6 +19,10 @@ function setTheme(theme) {
   $('#theme-light-btn').setAttribute('aria-pressed', String(theme === 'light'));
   $('#theme-dark-btn').setAttribute('aria-pressed', String(theme === 'dark'));
   updateState({ theme });
+  const selected = theme === 'dark' ? $('#theme-dark-btn') : $('#theme-light-btn');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    animate(selected, { scale: [0.97, 1] }, { type: 'spring', visualDuration: 0.2, bounce: 0.2 });
+  }
 }
 setTheme(state.theme ?? 'light');
 bind($('#theme-light-btn'), () => setTheme('light'));

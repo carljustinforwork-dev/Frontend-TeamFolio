@@ -1,4 +1,5 @@
 import { createIcons, Menu, UserRound, Bell } from 'lucide';
+import { animate } from 'motion';
 import screens from '../../screens.json';
 import { $, $$, bind, dialog, element, primaryClass } from './components/ui.js';
 import { readState } from './services/demo-store.js';
@@ -86,17 +87,42 @@ function initializeShell(slug) {
   sidebar.id ||= 'workspace-navigation';
   const tools = element('div', '', 'teamfolio-quick-controls');
   const menu = button('Workspace navigation', 'menu', 'teamfolio-mobile-menu');
+  const scrim = element('button', '', 'teamfolio-nav-scrim');
+  scrim.type = 'button';
+  scrim.setAttribute('aria-label', 'Close workspace navigation');
+  scrim.hidden = true;
+  sidebar.parentElement.append(scrim);
   menu.setAttribute('aria-controls', sidebar.id);
   menu.setAttribute('aria-expanded', 'false');
   const closeMenu = () => {
-    delete sidebar.dataset.open;
-    menu.setAttribute('aria-expanded', 'false');
+    if (!('open' in sidebar.dataset)) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finish = () => {
+      delete sidebar.dataset.open;
+      menu.setAttribute('aria-expanded', 'false');
+      scrim.hidden = true;
+      sidebar.style.removeProperty('transform');
+      sidebar.style.removeProperty('opacity');
+      scrim.style.removeProperty('opacity');
+    };
+    if (reduceMotion) finish();
+    else {
+      const sidebarExit = animate(sidebar, { opacity: [1, 0], x: ['0%', '-100%'] }, { duration: 0.2, ease: 'ease-out' });
+      animate(scrim, { opacity: [1, 0] }, { duration: 0.16, ease: 'ease-out' });
+      sidebarExit.finished.then(finish);
+    }
   };
+  bind(scrim, closeMenu);
   bind(menu, () => {
     if ('open' in sidebar.dataset) closeMenu();
     else {
       sidebar.dataset.open = '';
       menu.setAttribute('aria-expanded', 'true');
+      scrim.hidden = false;
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        animate(sidebar, { opacity: [0, 1], x: ['-100%', '0%'] }, { duration: 0.22, ease: 'ease-out' });
+        animate(scrim, { opacity: [0, 1] }, { duration: 0.18, ease: 'ease-out' });
+      }
       $('nav a', sidebar)?.focus();
     }
   });
@@ -106,6 +132,7 @@ function initializeShell(slug) {
       menu.focus();
     }
   });
+  for (const link of $$('nav a', sidebar)) link.addEventListener('click', closeMenu);
   const profile = button('Account and project menu', 'user-round');
   bind(profile, () => {
     const role = readState().role;
@@ -161,6 +188,10 @@ export function initializeScreen(slug) {
   initializeShell(slug);
   for (const link of $$('nav a[href]')) {
     if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+  }
+  const activeLink = $('nav a[aria-current="page"]');
+  if (activeLink && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    animate(activeLink, { opacity: [0.7, 1], x: [-4, 0] }, { duration: 0.2, ease: 'ease-out' });
   }
   for (const action of $$('button:not([aria-label])')) {
     if (!action.textContent.trim()) action.setAttribute('aria-label', 'Action');
