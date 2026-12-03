@@ -1,0 +1,177 @@
+[
+  {
+    "title": "1. Splash Screen",
+    "slug": "splash-screen",
+    "group": "onboarding",
+    "device": "DESKTOP",
+    "id": "node_12196072844548499601"
+  },
+  {
+    "title": "2. Welcome / Landing",
+    "slug": "landing-page",
+    "group": "onboarding",
+    "device": "DESKTOP",
+    "id": "node_15088369554068771900"
+  },
+  {
+    "title": "3. Log In",
+    "slug": "login",
+    "group": "onboarding",
+    "device": "DESKTOP",
+    "id": "node_10348569121839466016"
+  },
+  {
+    "title": "4. Sign Up",
+    "slug": "signup",
+    "group": "onboarding",
+    "device": "DESKTOP",
+    "id": "node_8557780722138429307"
+  },
+  {
+    "title": "5. Email Verification",
+    "slug": "email-verification",
+    "group": "onboarding",
+    "device": "DESKTOP",
+    "id": "node_401203211974030769"
+  },
+  {
+    "title": "6. Select Your Role",
+    "slug": "role-selection",
+    "group": "onboarding",
+    "device": "DESKTOP",
+    "id": "node_17636190999548734803"
+  },
+  {
+    "title": "7. Complete Your Profile",
+    "slug": "complete-profile",
+    "group": "projects",
+    "device": "DESKTOP",
+    "id": "node_584874865886229380"
+  },
+  {
+    "title": "8. Join a Project",
+    "slug": "join-project",
+    "group": "projects",
+    "device": "DESKTOP",
+    "id": "node_12551997475662987552"
+  },
+  {
+    "title": "9. Create Project",
+    "slug": "create-project",
+    "group": "projects",
+    "device": "DESKTOP",
+    "id": "node_16222163788563192965"
+  },
+  {
+    "title": "10. Invite Team Members",
+    "slug": "invite-team-members",
+    "group": "projects",
+    "device": "DESKTOP",
+    "id": "node_10453268467318463039"
+  },
+  {
+    "title": "11. Student Dashboard",
+    "slug": "student-dashboard",
+    "group": "student",
+    "device": "DESKTOP",
+    "id": "node_4951930324833669347"
+  },
+  {
+    "title": "12. Milestone Board",
+    "slug": "milestone-board",
+    "group": "student",
+    "device": "DESKTOP",
+    "id": "node_9077994568576027358"
+  },
+  {
+    "title": "13. Submit Work",
+    "slug": "submit-work",
+    "group": "student",
+    "device": "DESKTOP",
+    "id": "node_8068817645500336404"
+  },
+  {
+    "title": "14. My Work",
+    "slug": "my-work",
+    "group": "student",
+    "device": "DESKTOP",
+    "id": "node_15128570243709827884"
+  },
+  {
+    "title": "15. Leader Dashboard",
+    "slug": "leader-dashboard",
+    "group": "leader",
+    "device": "DESKTOP",
+    "id": "node_9334988705176041233"
+  },
+  {
+    "title": "16. Review Queue",
+    "slug": "review-queue",
+    "group": "leader",
+    "device": "DESKTOP",
+    "id": "node_2872055463503853155"
+  },
+  {
+    "title": "17. Request Changes Feedback",
+    "slug": "request-changes",
+    "group": "leader",
+    "device": "DESKTOP",
+    "id": "node_5631218293197446044"
+  },
+  {
+    "title": "18. Contribution Dashboard",
+    "slug": "contribution-dashboard",
+    "group": "shared",
+    "device": "DESKTOP",
+    "id": "node_773885058058439754"
+  },
+  {
+    "title": "19. Professor Dashboard",
+    "slug": "professor-dashboard",
+    "group": "professor",
+    "device": "DESKTOP",
+    "id": "node_2326979908575155839"
+  },
+  {
+    "title": "20. Professor Reports",
+    "slug": "professor-reports",
+    "group": "professor",
+    "device": "DESKTOP",
+    "id": "node_5491392340462275954"
+  },
+  {
+    "title": "21. Notifications",
+    "slug": "notifications",
+    "group": "shared",
+    "device": "DESKTOP",
+    "id": "node_11681805001855151763"
+  },
+  {
+    "title": "22. Settings",
+    "slug": "settings",
+    "group": "shared",
+    "device": "DESKTOP",
+    "id": "node_10345776224981531783"
+  },
+  {
+    "title": "23. Mobile Student Dashboard",
+    "slug": "mobile-student-dashboard",
+    "group": "student",
+    "device": "MOBILE",
+    "id": "node_4304218504313559199"
+  },
+  {
+    "title": "24. Project Completion & Final Report",
+    "slug": "project-completion",
+    "group": "projects",
+    "device": "DESKTOP",
+    "id": "node_946062681161393845"
+  },
+  {
+    "title": "25. Archived Projects",
+    "slug": "archived-projects",
+    "group": "projects",
+    "device": "DESKTOP",
+    "id": "node_17021982347368749553"
+  }
+]
