@@ -1,0 +1,219 @@
+<!DOCTYPE html><html data-screen="my-work" lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Work — Teamfolio</title>
+  
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="./my-work.css">
+  <script type="module" src="./my-work.js"></script>
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Left Sidebar (Identical Shell) -->
+    <aside class="w-64 shrink-0 bg-light-surface border-r border-light-outline-variant min-h-screen flex flex-col justify-between p-tf-lg">
+      <div class="flex flex-col gap-tf-xl">
+        <a href="../onboarding/landing-page.html" class="flex items-center gap-tf-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center">
+            <img class="w-full h-full rounded" src="/assets/teamfolio-mark.svg" alt="" aria-hidden="true">
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Teamfolio</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-tf-xs">
+          <a href="student-dashboard.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant hover:bg-light-surface-secondary font-label text-label-lg transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="milestone-board.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant hover:bg-light-surface-secondary font-label text-label-lg transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg">Milestones</span>
+          </a>
+          <a href="submit-work.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant hover:bg-light-surface-secondary font-label text-label-lg transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Submit Work</span>
+          </a>
+          <a href="my-work.html" aria-current="page" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] symbol-filled" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">My Work</span>
+          </a>
+          <a href="../shared/contribution-dashboard.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant hover:bg-light-surface-secondary font-label text-label-lg transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Contributions</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-light-surface-low border border-light-outline-variant p-tf-md flex flex-col gap-tf-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Student Member</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">BS Information Technology</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar (Identical Shell) -->
+      <header class="h-16 bg-light-surface border-b border-light-outline-variant px-tf-xl flex items-center justify-between gap-tf-md sticky top-0 z-20">
+        <div class="flex items-center gap-tf-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">folder_shared</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Smart Campus Management System</span>
+        </div>
+
+        <div class="flex items-center gap-tf-md">
+          <div class="relative hidden md:flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-tf-md pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search milestones or files..." aria-label="Search milestones or files" class="w-64 rounded border border-light-outline-variant bg-light-surface-low pl-tf-2xl pr-tf-md py-tf-xs text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          </div>
+
+          <button type="button" aria-label="Notifications (2 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+          </button>
+
+          <div class="flex items-center gap-tf-sm pl-tf-sm border-l border-light-outline-variant">
+            <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">SC</div>
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Sarah Chen</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Member</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-5xl w-full mx-auto px-tf-xl py-tf-xl flex flex-col gap-tf-xl teamfolio-workspace">
+        <section class="flex flex-wrap items-center justify-between gap-tf-md">
+          <div class="flex flex-col gap-tf-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">My Work</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Track your submitted deliverables, leader feedback, and revision requests.
+            </p>
+          </div>
+          <a href="submit-work.html" class="teamfolio-action inline-flex items-center justify-center gap-tf-xs px-tf-lg py-tf-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>New Submission</span>
+          </a>
+        </section>
+
+        <!-- Filter Tabs -->
+        <nav aria-label="Submission status filter" class="flex flex-wrap items-center gap-tf-sm border-b border-light-outline-variant pb-tf-md">
+          <button type="button" data-filter="all" class="work-tab px-tf-md py-tf-sm rounded-sm font-label text-label-md bg-light-primary-container text-light-on-primary-container tabular-nums">
+            All Submissions (4)
+          </button>
+          <button type="button" data-filter="needs-changes" class="work-tab px-tf-md py-tf-sm rounded-sm font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-secondary tabular-nums">
+            Needs Changes (1)
+          </button>
+          <button type="button" data-filter="pending" class="work-tab px-tf-md py-tf-sm rounded-sm font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-secondary tabular-nums">
+            Pending Review (1)
+          </button>
+          <button type="button" data-filter="approved" class="work-tab px-tf-md py-tf-sm rounded-sm font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-secondary tabular-nums">
+            Approved (2)
+          </button>
+        </nav>
+
+        <!-- Submissions List -->
+        <section class="flex flex-col gap-tf-md">
+          <!-- Card 1: Needs Changes (Highlighted Feedback) -->
+          <article data-status="needs-changes" class="submission-card bg-light-surface border-2 border-needs-review rounded-md p-tf-lg shadow-sm flex flex-col gap-tf-md">
+            <div class="rounded bg-needs-review-container text-on-needs-review-container px-tf-md py-tf-sm flex items-center justify-between gap-tf-md">
+              <div class="flex items-center gap-tf-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">feedback</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Your team leader requested changes.</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Alex Morgan • 2 hours ago</span>
+            </div>
+
+            <div class="flex flex-wrap items-start justify-between gap-tf-md">
+              <div class="flex flex-col gap-tf-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Architecture Diagram &amp; ERD v2</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  Milestone: System Design • Submitted Dec 1, 2026 • PDF (2.4 MB)
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-needs-review-container text-on-needs-review-container font-label text-label-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-needs-review" aria-hidden="true"></span>
+                <span>Needs Changes</span>
+              </span>
+            </div>
+
+            <div class="rounded-md bg-light-surface-low border border-light-outline-variant p-tf-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                "Great start on the system diagram. Please add the OAuth2 authentication gateway and label the PostgreSQL read-replica before resubmitting."
+              </p>
+            </div>
+
+            <div class="flex items-center justify-end gap-tf-sm">
+              <a href="submit-work.html" class="teamfolio-action inline-flex items-center gap-tf-xs px-tf-lg py-tf-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                <span>Resubmit</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Pending Review -->
+          <article data-status="pending" class="submission-card bg-light-surface border border-light-outline-variant rounded-md p-tf-lg flex flex-col gap-tf-md">
+            <div class="flex flex-wrap items-start justify-between gap-tf-md">
+              <div class="flex flex-col gap-tf-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Usability Test Plan Draft</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  Milestone: Testing &amp; Evaluation • Submitted Nov 30, 2026 • DOCX (1.1 MB)
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                <span>Pending Review</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Waiting for Alex Morgan to review. Sent with 5 student testing scenarios.
+            </p>
+          </article>
+
+          <!-- Card 3: Approved -->
+          <article data-status="approved" class="submission-card bg-light-surface border border-light-outline-variant rounded-md p-tf-lg flex flex-col gap-tf-md">
+            <div class="flex flex-wrap items-start justify-between gap-tf-md">
+              <div class="flex flex-col gap-tf-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Comparative IoT Campus Synthesis</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  Milestone: Literature Review • Submitted Nov 18, 2026 • PDF (3.2 MB)
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-approved-container text-on-approved-container font-label text-label-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-approved" aria-hidden="true"></span>
+                <span>Approved</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Alex Morgan: "Thorough synthesis and clean APA citations. Ready for the final paper."
+            </p>
+          </article>
+
+          <!-- Card 4: Approved -->
+          <article data-status="approved" class="submission-card bg-light-surface border border-light-outline-variant rounded-md p-tf-lg flex flex-col gap-tf-md">
+            <div class="flex flex-wrap items-start justify-between gap-tf-md">
+              <div class="flex flex-col gap-tf-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Scope &amp; Objectives Section</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  Milestone: Research Proposal • Submitted Nov 4, 2026 • DOCX (620 KB)
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-approved-container text-on-approved-container font-label text-label-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-approved" aria-hidden="true"></span>
+                <span>Approved</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Alex Morgan: "Clear problem framing. Merged into the main proposal."
+            </p>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  
+
+
+</body></html>
+

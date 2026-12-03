@@ -16,4 +16,8 @@ export default defineConfig({
     }],
   },
   build: { rolldownOptions: { input: [resolve(import.meta.dirname, 'index.html'), ...entries] } },
+<<<<<<< HEAD
 });
+=======
+});
+>>>>>>> origin/main

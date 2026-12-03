@@ -1,0 +1,199 @@
+<!DOCTYPE html><html data-screen="invite-team-members" lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invite Team Members — Teamfolio</title>
+  
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="./invite-team-members.css">
+  <script type="module" src="./invite-team-members.js"></script>
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between px-tf-lg py-tf-xl">
+    <!-- Onboarding Header -->
+    <header class="max-w-5xl w-full mx-auto flex items-center justify-between gap-tf-md">
+      <a href="../onboarding/landing-page.html" class="flex items-center gap-tf-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center">
+          <img class="w-full h-full rounded" src="/assets/teamfolio-mark.svg" alt="" aria-hidden="true">
+        </div>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Teamfolio</span>
+      </a>
+
+      <div class="inline-flex items-center gap-tf-xs px-tf-md py-tf-xs rounded-sm bg-approved-container text-on-approved-container font-label text-label-md">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-md">Workspace Created</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl w-full mx-auto my-tf-xl flex flex-col gap-tf-xl">
+      <div class="flex flex-wrap items-end justify-between gap-tf-md">
+        <div class="flex flex-col gap-tf-xs max-w-xl">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Invite your team members
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+            Share your project code or send email invitations to bring your group together.
+          </p>
+        </div>
+
+        <div class="rounded-md bg-light-surface border border-light-outline-variant px-tf-md py-tf-sm flex items-center gap-tf-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">folder_shared</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Smart Campus Management System</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">BS Information Technology</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-tf-lg items-stretch">
+        <!-- Left: Share Code, Link & Email Invite -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-6 h-full bg-light-surface border border-light-outline-variant rounded-md p-tf-xl flex flex-col gap-tf-lg">
+          <!-- Invitation Code & Copy Link -->
+          <div class="flex flex-col gap-tf-md">
+            <div class="flex items-center justify-between rounded-md bg-light-primary-container p-tf-md">
+              <div class="flex flex-col gap-tf-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Invitation code</span>
+                <span data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-primary-container tracking-wide">SCMS-2026-IT</span>
+              </div>
+              <button type="button" id="copy-code-btn" class="inline-flex items-center gap-tf-xs px-tf-md py-tf-sm min-h-10 rounded bg-light-surface text-light-on-surface border border-light-outline font-label text-label-md hover:bg-light-surface-secondary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                <span>Copy Code</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-tf-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Invitation link</span>
+              <div class="flex items-center gap-tf-sm">
+                <input type="text" readonly value="https://teamfolio.edu/join/scms-2026-it" class="flex-1 rounded border border-light-outline bg-light-surface-low px-tf-md py-tf-sm text-body-sm text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                <button type="button" id="copy-link-btn" class="inline-flex items-center gap-tf-xs px-tf-md py-tf-sm min-h-10 rounded bg-light-surface text-light-on-surface border border-light-outline font-label text-label-md hover:bg-light-surface-secondary shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">link</span>
+                  <span>Copy Link</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="h-px bg-light-outline-variant"></div>
+
+          <!-- Invite by Email -->
+          <div class="flex flex-col gap-tf-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Invite by email</h2>
+            <div class="flex flex-col sm:flex-row gap-tf-sm">
+              <input id="invite-email-input" type="email" value="mia.santos@university.edu" placeholder="teammate@university.edu" class="flex-1 rounded border border-light-outline bg-light-surface px-tf-md py-tf-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+              <button type="button" id="send-invite-btn" class="teamfolio-action inline-flex items-center justify-center gap-tf-xs px-tf-lg py-tf-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                <span>Send Invite</span>
+              </button>
+            </div>
+
+            <!-- Success Confirmation State -->
+            <div id="invite-success-banner" class="rounded bg-approved-container text-on-approved-container px-tf-md py-tf-sm flex items-center gap-tf-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span id="invite-success-text" data-design-text-token="label-md" class="font-label text-label-md">Invitations sent to Daniel Reyes and Mia Santos.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right: Team Member List & Status -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-6 h-full bg-light-surface border border-light-outline-variant rounded-md p-tf-xl flex flex-col justify-between gap-tf-lg">
+          <div class="flex flex-col gap-tf-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Team roster</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted tabular-nums">4 members</span>
+            </header>
+
+            <div class="flex flex-col gap-tf-sm">
+              <!-- Member 1 -->
+              <div class="flex items-center justify-between gap-tf-md p-tf-md rounded-md bg-light-surface-low border border-light-outline-variant">
+                <div class="flex items-center gap-tf-md">
+                  <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md">AM</div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Alex Morgan</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Student Leader • alex.morgan@university.edu</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-approved-container text-on-approved-container font-label text-label-md shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-approved" aria-hidden="true"></span>
+                  <span>Joined</span>
+                </span>
+              </div>
+
+              <!-- Member 2 -->
+              <div class="flex items-center justify-between gap-tf-md p-tf-md rounded-md bg-light-surface-low border border-light-outline-variant">
+                <div class="flex items-center gap-tf-md">
+                  <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">SC</div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Sarah Chen</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Student Member • sarah.chen@university.edu</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-approved-container text-on-approved-container font-label text-label-md shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-approved" aria-hidden="true"></span>
+                  <span>Joined</span>
+                </span>
+              </div>
+
+              <!-- Member 3 -->
+              <div class="flex items-center justify-between gap-tf-md p-tf-md rounded-md bg-light-surface-low border border-light-outline-variant">
+                <div class="flex items-center gap-tf-md">
+                  <div class="w-10 h-10 rounded-full bg-needs-review-container text-on-needs-review-container flex items-center justify-center font-label text-label-md">DR</div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Daniel Reyes</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Student Member • daniel.reyes@university.edu</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-needs-review-container text-on-needs-review-container font-label text-label-md shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-needs-review" aria-hidden="true"></span>
+                  <span>Pending</span>
+                </span>
+              </div>
+
+              <!-- Member 4 -->
+              <div class="flex items-center justify-between gap-tf-md p-tf-md rounded-md bg-light-surface-low border border-light-outline-variant">
+                <div class="flex items-center gap-tf-md">
+                  <div class="w-10 h-10 rounded-full bg-needs-review-container text-on-needs-review-container flex items-center justify-center font-label text-label-md">MS</div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Mia Santos</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Student Member • mia.santos@university.edu</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-tf-xs px-tf-sm py-tf-xs rounded-sm bg-needs-review-container text-on-needs-review-container font-label text-label-md shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-needs-review" aria-hidden="true"></span>
+                  <span>Pending</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-tf-md pt-tf-md border-t border-light-outline-variant">
+            <button type="button" id="share-invite-btn" class="inline-flex items-center gap-tf-xs px-tf-md py-tf-sm min-h-11 rounded bg-light-surface text-light-on-surface border border-light-outline font-label text-label-lg hover:bg-light-surface-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+              <span>Share Invitation</span>
+            </button>
+            <button type="button" class="teamfolio-action inline-flex items-center gap-tf-sm px-tf-xl py-tf-sm min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95">
+              <span>Enter Workspace</span>
+              <svg class="teamfolio-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="max-w-5xl w-full mx-auto flex items-center justify-between">
+      <a href="create-project.html" class="inline-flex items-center gap-tf-xs font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+        <span>Back to Project Details</span>
+      </a>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">
+        Teamfolio — Every contribution tells a story.
+      </p>
+    </footer>
+  </div>
+
+  
+
+
+</body></html>
+

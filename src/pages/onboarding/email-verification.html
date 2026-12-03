@@ -1,0 +1,96 @@
+<!DOCTYPE html><html data-screen="email-verification" lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Your Email — Teamfolio</title>
+  
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="./email-verification.css">
+  <script type="module" src="./email-verification.js"></script>
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between px-tf-lg py-tf-xl">
+    <!-- Onboarding Header -->
+    <header class="max-w-lg w-full mx-auto flex items-center justify-between gap-tf-md">
+      <a href="landing-page.html" class="flex items-center gap-tf-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center">
+          <img class="w-full h-full rounded" src="/assets/teamfolio-mark.svg" alt="" aria-hidden="true">
+        </div>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Teamfolio</span>
+      </a>
+
+      <!-- State Switcher for Default / Loading / Success / Error -->
+      <div class="flex items-center gap-tf-xs bg-light-surface border border-light-outline-variant rounded-sm p-tf-xs" role="group" aria-label="Preview verification state">
+        <button type="button" data-state="default" class="state-btn px-tf-sm py-tf-xs rounded-sm font-label text-label-md bg-light-primary-container text-light-on-primary-container">Default</button>
+        <button type="button" data-state="loading" class="state-btn px-tf-sm py-tf-xs rounded-sm font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface">Loading</button>
+        <button type="button" data-state="success" class="state-btn px-tf-sm py-tf-xs rounded-sm font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface">Success</button>
+        <button type="button" data-state="error" class="state-btn px-tf-sm py-tf-xs rounded-sm font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface">Error</button>
+      </div>
+    </header>
+
+    <!-- Centered Verification Card -->
+    <main class="max-w-lg w-full mx-auto my-tf-xl teamfolio-auth">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-md p-tf-xl flex flex-col items-center text-center gap-tf-lg">
+        <div class="w-40 h-32 rounded-md bg-light-primary-container p-tf-sm flex items-center justify-center overflow-hidden">
+          <img src="/assets/images/verification-envelope.svg" alt="Open envelope with verification checkmark" class="w-full h-full object-cover rounded">
+        </div>
+
+        <div class="flex flex-col gap-tf-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Check your inbox</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            We sent a 6-digit verification code and confirmation link to
+            <span class="font-label text-light-on-surface">alex.morgan@university.edu</span>.
+          </p>
+        </div>
+
+        <!-- 6-Digit OTP Input -->
+        <div class="flex flex-col items-center gap-tf-sm w-full">
+          <div class="flex items-center justify-center gap-tf-sm" role="group" aria-label="6-digit verification code">
+            <input type="text" maxlength="1" inputmode="numeric" value="4" aria-label="Digit 1" class="otp-box w-12 h-14 text-center font-mono text-title-lg tabular-nums rounded border border-light-primary bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+            <input type="text" maxlength="1" inputmode="numeric" value="8" aria-label="Digit 2" class="otp-box w-12 h-14 text-center font-mono text-title-lg tabular-nums rounded border border-light-primary bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+            <input type="text" maxlength="1" inputmode="numeric" value="2" aria-label="Digit 3" class="otp-box w-12 h-14 text-center font-mono text-title-lg tabular-nums rounded border border-light-primary bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+            <input type="text" maxlength="1" inputmode="numeric" value="9" aria-label="Digit 4" class="otp-box w-12 h-14 text-center font-mono text-title-lg tabular-nums rounded border border-light-primary bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+            <input type="text" maxlength="1" inputmode="numeric" value="1" aria-label="Digit 5" class="otp-box w-12 h-14 text-center font-mono text-title-lg tabular-nums rounded border border-light-primary bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+            <input type="text" maxlength="1" inputmode="numeric" value="6" aria-label="Digit 6" class="otp-box w-12 h-14 text-center font-mono text-title-lg tabular-nums rounded border border-light-primary bg-light-surface text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          </div>
+
+          <!-- Dynamic Status Banners -->
+          <div id="verify-status-loading" class="hidden w-full rounded bg-light-primary-container text-light-on-primary-container px-tf-md py-tf-sm flex items-center justify-center gap-tf-sm">
+            <span class="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Verifying your code...</span>
+          </div>
+          <div id="verify-status-success" class="hidden w-full rounded bg-approved-container text-on-approved-container px-tf-md py-tf-sm flex items-center justify-center gap-tf-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Email verified! Taking you to role selection.</span>
+          </div>
+          <div id="verify-status-error" role="alert" class="hidden w-full rounded bg-light-error-container text-light-on-error-container px-tf-md py-tf-sm flex items-center justify-center gap-tf-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">That code is incorrect or expired. Please request a new one.</span>
+          </div>
+        </div>
+
+        <a href="role-selection.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="teamfolio-action w-full inline-flex items-center justify-center gap-tf-sm px-tf-lg py-tf-sm min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Continue</span>
+        </a>
+
+        <div class="flex flex-wrap items-center justify-center gap-tf-md pt-tf-xs">
+          <button type="button" class="font-label text-label-md text-light-primary hover:underline">Resend verification code</button>
+          <span class="text-light-outline" aria-hidden="true">•</span>
+          <a href="signup.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface hover:underline">Change email address</a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="max-w-lg w-full mx-auto text-center">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">
+        Didn't see the email? Check your university spam or promotions folder.
+      </p>
+    </footer>
+  </div>
+
+  
+
+
+</body></html>
+

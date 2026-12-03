@@ -1,0 +1,8 @@
+@media (max-width: 540px) {
+  main article { padding: var(--spacing-tf-md); }
+  main article header > div { min-width: 0; }
+  main article header button { flex-shrink: 0; white-space: nowrap; }
+  main article header + div,
+  main article header + div > div { padding: var(--spacing-tf-sm); }
+  main article .grid-cols-3 > div { padding: var(--spacing-tf-sm); }
+}

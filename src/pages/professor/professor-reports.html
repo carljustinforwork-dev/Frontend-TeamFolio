@@ -1,0 +1,169 @@
+<!DOCTYPE html><html data-screen="professor-reports" lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professor Reports — Teamfolio</title>
+  
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="./professor-reports.css">
+  <script type="module" src="./professor-reports.js"></script>
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Left Sidebar (Identical Professor Shell) -->
+    <aside class="w-64 shrink-0 bg-light-surface border-r border-light-outline-variant min-h-screen flex flex-col justify-between p-tf-lg">
+      <div class="flex flex-col gap-tf-xl">
+        <a href="../onboarding/landing-page.html" class="flex items-center gap-tf-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center">
+            <img class="w-full h-full rounded" src="/assets/teamfolio-mark.svg" alt="" aria-hidden="true">
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Teamfolio</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-tf-xs">
+          <a href="professor-dashboard.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant hover:bg-light-surface-secondary font-label text-label-lg transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Courses</span>
+          </a>
+          <a href="professor-reports.html" aria-current="page" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] symbol-filled" aria-hidden="true">summarize</span>
+            <span data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="../shared/notifications.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant hover:bg-light-surface-secondary font-label text-label-lg transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg">Notifications</span>
+          </a>
+          <a href="../shared/settings.html" class="flex items-center gap-tf-md px-tf-md py-tf-sm min-h-10 rounded text-light-on-surface-variant hover:bg-light-surface-secondary font-label text-label-lg transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-light-surface-low border border-light-outline-variant p-tf-md flex flex-col gap-tf-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Professor • Read-Only</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">College of Computing &amp; IT</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar (Identical Professor Shell) -->
+      <header class="h-16 bg-light-surface border-b border-light-outline-variant px-tf-xl flex items-center justify-between gap-tf-md sticky top-0 z-20">
+        <div class="flex items-center gap-tf-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">school</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">IT 402 — Capstone Project</span>
+          <span class="px-tf-sm py-tf-xs rounded-sm bg-neutral-container text-on-neutral-container font-label text-label-md">Read-Only</span>
+        </div>
+
+        <div class="flex items-center gap-tf-md">
+          <div class="relative hidden md:flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-tf-md pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search project groups..." aria-label="Search project groups" class="w-64 rounded border border-light-outline-variant bg-light-surface-low pl-tf-2xl pr-tf-md py-tf-xs text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          </div>
+
+          <a href="../shared/notifications.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          </a>
+
+          <div class="flex items-center gap-tf-sm pl-tf-sm border-l border-light-outline-variant">
+            <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">EV</div>
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dr. Elena Vance</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Adviser</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-6xl w-full mx-auto px-tf-xl py-tf-xl flex flex-col gap-tf-xl teamfolio-workspace">
+        <section class="flex flex-wrap items-center justify-between gap-tf-lg">
+          <div class="flex flex-col gap-tf-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Submission &amp; Approval Log
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Audit-ready record of all student submissions, leader reviews, and milestone approvals.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-tf-sm">
+            <button type="button" id="export-csv-btn" class="inline-flex items-center gap-tf-xs px-tf-md py-tf-sm min-h-10 rounded bg-light-surface text-light-on-surface border border-light-outline font-label text-label-lg hover:bg-light-surface-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+              <span>Export CSV</span>
+            </button>
+            <button type="button" id="export-pdf-btn" class="teamfolio-action inline-flex items-center gap-tf-xs px-tf-lg py-tf-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+              <span>Export PDF</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Export Confirmation Toast -->
+        <div id="export-toast" class="hidden rounded-md bg-approved-container text-on-approved-container px-tf-lg py-tf-md flex items-center gap-tf-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span id="export-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg">Report generated and ready.</span>
+        </div>
+
+        <!-- Submission Log Table -->
+        <section class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+          <table class="w-full text-left border-collapse teamfolio-data-table">
+            <thead class="bg-light-surface-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-tf-lg py-tf-md font-label text-label-md text-light-on-surface-variant">Date</th>
+                <th class="px-tf-lg py-tf-md font-label text-label-md text-light-on-surface-variant">Student</th>
+                <th class="px-tf-lg py-tf-md font-label text-label-md text-light-on-surface-variant">Deliverable</th>
+                <th class="px-tf-lg py-tf-md font-label text-label-md text-light-on-surface-variant">Milestone</th>
+                <th class="px-tf-lg py-tf-md font-label text-label-md text-light-on-surface-variant">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-tf-lg py-tf-md font-body text-body-sm text-light-on-surface-variant tabular-nums">Dec 1, 2026</td>
+                <td class="px-tf-lg py-tf-md font-label text-label-lg text-light-on-surface">Sarah Chen</td>
+                <td class="px-tf-lg py-tf-md font-body text-body-md text-light-on-surface">Architecture Diagram &amp; ERD v3</td>
+                <td class="px-tf-lg py-tf-md font-body text-body-sm text-light-on-surface-variant">System Design</td>
+                <td class="px-tf-lg py-tf-md"><span class="px-tf-sm py-tf-xs rounded-sm bg-needs-review-container text-on-needs-review-container font-label text-label-md">Needs Review</span></td>
+              </tr>
+              <tr>
+                <td class="px-tf-lg py-tf-md font-body text-body-sm text-light-on-surface-variant tabular-nums">Nov 30, 2026</td>
+                <td class="px-tf-lg py-tf-md font-label text-label-lg text-light-on-surface">Daniel Reyes</td>
+                <td class="px-tf-lg py-tf-md font-body text-body-md text-light-on-surface">Room Booking API Endpoints</td>
+                <td class="px-tf-lg py-tf-md font-body text-body-sm text-light-on-surface-variant">Development</td>
+                <td class="px-tf-lg py-tf-md"><span class="px-tf-sm py-tf-xs rounded-sm bg-needs-review-container text-on-needs-review-container font-label text-label-md">Needs Review</span></td>
+              </tr>
+              <tr>
+                <td class="px-tf-lg py-tf-md font-body text-body-sm text-light-on-surface-variant tabular-nums">Nov 28, 2026</td>
+                <td class="px-tf-lg py-tf-md font-label text-label-lg text-light-on-surface">Daniel Reyes</td>
+                <td class="px-tf-lg py-tf-md font-body text-body-md text-light-on-surface">API Authentication Module</td>
+                <td class="px-tf-lg py-tf-md font-body text-body-sm text-light-on-surface-variant">Development</td>
+                <td class="px-tf-lg py-tf-md"><span class="px-tf-sm py-tf-xs rounded-sm bg-approved-container text-on-approved-container font-label text-label-md">Approved</span></td>
+              </tr>
+              <tr>
+                <td class="px-tf-lg py-tf-md font-body text-body-sm text-light-on-surface-variant tabular-nums">Nov 19, 2026</td>
+                <td class="px-tf-lg py-tf-md font-label text-label-lg text-light-on-surface">Sarah Chen</td>
+                <td class="px-tf-lg py-tf-md font-body text-body-md text-light-on-surface">Comparative IoT Campus Synthesis</td>
+                <td class="px-tf-lg py-tf-md font-body text-body-sm text-light-on-surface-variant">Literature Review</td>
+                <td class="px-tf-lg py-tf-md"><span class="px-tf-sm py-tf-xs rounded-sm bg-approved-container text-on-approved-container font-label text-label-md">Approved</span></td>
+              </tr>
+              <tr>
+                <td class="px-tf-lg py-tf-md font-body text-body-sm text-light-on-surface-variant tabular-nums">Nov 5, 2026</td>
+                <td class="px-tf-lg py-tf-md font-label text-label-lg text-light-on-surface">Alex Morgan</td>
+                <td class="px-tf-lg py-tf-md font-body text-body-md text-light-on-surface">Capstone Research Proposal</td>
+                <td class="px-tf-lg py-tf-md font-body text-body-sm text-light-on-surface-variant">Research Proposal</td>
+                <td class="px-tf-lg py-tf-md"><span class="px-tf-sm py-tf-xs rounded-sm bg-approved-container text-on-approved-container font-label text-label-md">Approved</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  
+
+
+</body></html>
+
