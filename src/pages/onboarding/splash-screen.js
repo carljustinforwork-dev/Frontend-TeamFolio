@@ -12,7 +12,10 @@ function dismissSplash(event) {
   if (dismissed) return;
   dismissed = true;
   splash.classList.add('is-exiting');
-  window.setTimeout(() => window.location.assign('landing-page.html'), exitDelay);
+  window.setTimeout(() => {
+    const landingPage = new URL('/src/pages/onboarding/landing-page.html', window.location.origin);
+    window.location.assign(landingPage.href);
+  }, exitDelay);
 }
 
 window.setTimeout(dismissSplash, reduceMotion ? 500 : 2200);
